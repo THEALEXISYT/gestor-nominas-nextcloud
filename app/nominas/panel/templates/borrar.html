@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% set seccion = 'trabajadores' %}
+{% import '_piezas.html' as p with context %}
+{% block contenido %}
+<div class="tarjeta estrecha">
+  <h1>Borrar a {{ t.nombre }} ({{ t.documento }})</h1>
+  <div class="msg mal">Se borrarán <b>todos sus datos</b>: su usuario, sus nóminas y documentos (<b>{{ archivos }}</b>
+  archivo(s)), su hoja de acceso y lo que tenga pendiente de revisar.</div>
+  <p class="nota">Su carpeta queda en la papelera de la cuenta que guarda las nóminas hasta que se vacíe. Los archivos originales
+  que se subieron y los informes de reparto no se tocan.</p>
+  {% if t.activo %}
+  <form method="post" action="{{ url_for('trabajadores.estado', doc=t.documento) }}">
+    {{ p.csrf() }}<input type="hidden" name="activo" value="0">
+    <p><b>¿Solo quieres que no pueda entrar?</b> Dalo de baja: se conserva todo y se puede reactivar.</p>
+    <button class="sec">Dar de baja (no borra nada)</button>
+  </form>
+  {% endif %}
+  <form method="post" class="aparte" autocomplete="off">
+    {{ p.csrf() }}
+    <label for="confirmacion">Para borrarlo para siempre, escribe su documento: {{ t.documento }}</label>
+    <input name="confirmacion" id="confirmacion" required>
+    <div class="acciones"><button class="peligro">Borrar para siempre</button>{{ p.volver('Cancelar') }}</div>
+  </form>
+</div>
+{% endblock %}

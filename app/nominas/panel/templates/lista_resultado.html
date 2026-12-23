@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% set seccion = 'trabajadores' %}
+{% import '_piezas.html' as p with context %}
+{% block contenido %}
+<div class="msg {{ 'aviso' if r.errores else 'ok' }}">{{ r.nuevos|length }} dado(s) de alta · {{ r.existian|length }} ya tenía(n)
+usuario · {{ r.errores|length }} con problemas</div>
+<div class="tarjeta">
+  <h1>Resultado de la lista «{{ nombre }}»</h1>
+  {% if r.nuevos %}
+  <div class="acciones"><a class="boton" target="_blank" href="{{ url_for('listas.hojas', token=token) }}">🖨 Imprimir todas las hojas ({{ r.nuevos|length }})</a></div>
+  <p class="nota">Una hoja por trabajador. También quedan sueltas en la nube, en <i>{{ carpeta }} › Accesos de trabajadores</i>. Este
+  botón funciona durante 30 minutos.</p>
+  {% endif %}
+  {% if r.errores %}
+  <h2>No dados de alta (corrígelos y vuelve a subir la lista)</h2>
+  <ul class="mal">{% for e in r.errores %}<li>{{ e }}</li>{% endfor %}</ul>
+  {% endif %}
+  {% if r.nuevos %}
+  <h2>Dados de alta</h2>
+  <table>
+    <tr><th>Nombre</th><th>Usuario</th><th>Contraseña</th></tr>
+    {% for f, password in r.nuevos %}<tr><td>{{ f.nombre }}</td><td class="doc">{{ f.documento }}</td><td class="doc">{{ password }}</td></tr>{% endfor %}
+  </table>
+  {% endif %}
+  {% if r.existian %}
+  <h2 class="aparte">Ya tenían usuario (no se ha cambiado nada)</h2>
+  <p class="nota">{% for f in r.existian %}{{ f.nombre }} ({{ f.documento }}){{ ', ' if not loop.last }}{% endfor %}</p>
+  {% endif %}
+  <div class="acciones">{{ p.volver() }}</div>
+</div>
+{% endblock %}

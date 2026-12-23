@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{% block refresco %}{% endblock %}
+<title>Gestión de nóminas · {{ empresa }}</title>
+<link rel="icon" href="{{ url_for('marca.static', filename='icono.png') }}">
+<link rel="stylesheet" href="{{ estatico('panel.css') }}">
+<script nonce="{{ nonce }}" src="{{ estatico('tema.js') }}"></script>
+<script nonce="{{ nonce }}" src="{{ estatico('panel.js') }}" defer></script>
+</head>
+<body>
+<header>
+  <img src="{{ url_for('marca.static', filename='logo-negativo.png') }}" alt="{{ empresa }}">
+  <b>Gestión de nóminas</b>
+  {% if session.usuario %}
+  <nav>
+    <a href="{{ url_for('trabajadores.lista') }}"{% if seccion == 'trabajadores' %} class="activo"{% endif %}>Trabajadores</a>
+    <a href="{{ url_for('nominas.formulario') }}"{% if seccion == 'nominas' %} class="activo"{% endif %}>Repartir nóminas</a>
+  </nav>
+  {% endif %}
+  <button type="button" class="tema" id="tema"></button>
+  <a class="volver" href="{{ url_nube }}">← Volver a la nube</a>
+</header>
+<main>
+{% if msg %}<div class="msg {{ 'aviso' if msg[0] == 'confirmar' else msg[0] }}" data-motivo>{{ msg[1] }}</div>{% endif %}
+{% block contenido %}{% endblock %}
+</main>
+</body>
+</html>

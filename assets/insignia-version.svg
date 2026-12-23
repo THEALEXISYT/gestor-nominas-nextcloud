@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="28" viewBox="0 0 128 28" role="img" aria-label="versión: 0.1 beta" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<title>versión: 0.1 beta</title>
+
+<rect width="128" height="28" rx="7" fill="#111a33"/>
+<path d="M70 0H121Q128 0 128 7V21Q128 28 121 28H70Z" fill="#6ea8ff"/>
+<text x="35.0" y="19" font-size="13" fill="#ffffff" font-weight="600" text-anchor="middle" >versión</text>
+<text x="99.0" y="19" font-size="13" fill="#111a33" font-weight="700" text-anchor="middle" >0.1 beta</text>
+</svg>

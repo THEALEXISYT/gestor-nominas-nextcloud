@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% set seccion = 'trabajadores' %}
+{% import '_piezas.html' as p with context %}
+{% block contenido %}
+<div class="tarjeta">
+  {% if t %}
+  <h1>Este trabajador ya existe</h1>
+  <div class="dato"><b>{{ t.nombre }}</b> · <span class="doc">{{ doc }}</span></div>
+  <p>Ya tiene usuario: no se ha creado nada nuevo. Si ha perdido la hoja o la contraseña, dale una nueva.</p>
+  <div class="acciones">{% if t.activo %}{{ p.nueva_password(t, texto='Darle contraseña nueva') }}{% endif %}{{ p.volver() }}</div>
+  {% else %}
+  <h1>Esa cuenta no es de un trabajador</h1>
+  <p>En la nube ya hay una cuenta «{{ doc }}» que no está en el grupo de trabajadores. No se ha tocado nada.</p>
+  <div class="acciones">{{ p.volver() }}</div>
+  {% endif %}
+</div>
+{% endblock %}

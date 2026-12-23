@@ -1,0 +1,13 @@
+/* A un trabajador, el logotipo, sus carpetas y su cuenta: nada más. */
+.app-menu,
+.unified-search-menu,
+#notifications,
+.app-navigation,
+.app-navigation-toggle-wrapper,
+#header-menu-user-menu #help,
+.files-list__row-action-sharing-status,
+/* Y de cada documento, solo verlo y descargarlo. */
+.files-list__row-action:not(.files-list__row-action-view, .files-list__row-action-download),
+.action[class*='files-list__row-actions-batch-']:not(.files-list__row-actions-batch-download) {
+	display: none !important;
+}

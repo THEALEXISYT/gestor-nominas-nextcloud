@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% set seccion = 'trabajadores' %}
+{% import '_piezas.html' as p with context %}
+{% block contenido %}
+<div class="tarjeta">
+  <div class="titular">
+    <h1>Dar de alta a un trabajador</h1>
+    <a class="derecha" href="{{ url_for('listas.formulario') }}">¿Muchos a la vez? Subir una lista (CSV o Excel) →</a>
+  </div>
+  {% if alta_automatica %}
+  <p class="nota">💡 Con <b>DNI o NIE</b> no hace falta darle de alta: al repartir sus nóminas se le da de alta solo, con su
+  hoja y su mensaje. Aquí solo hace falta para quien tenga <b>pasaporte</b>, o para darle el acceso antes de su primera nómina.</p>
+  {% endif %}
+  <form method="post" action="{{ url_for('trabajadores.alta') }}" autocomplete="off">
+    {{ p.csrf() }}
+    <div class="fila alta">
+      <div><label for="doc">DNI / NIE / Pasaporte</label>{{ p.campo_documento('doc', formulario.documento) }}</div>
+      <div><label for="nombre">Nombre</label><input name="nombre" id="nombre" required value="{{ formulario.nombre }}"><div class="ayuda"></div></div>
+      <div><label for="apellidos">Apellidos</label><input name="apellidos" id="apellidos" value="{{ formulario.apellidos }}"><div class="ayuda"></div></div>
+      <div><button>Dar de alta</button><div class="ayuda"></div></div>
+    </div>
+    {{ p.confirmar_pasaporte(msg) }}
+  </form>
+</div>
+
+<div class="tarjeta">
+  <div class="titular centrado">
+    <h2>Trabajadores <span class="etq">{{ trabajadores|length }}</span></h2>
+    <input id="buscar" class="derecha" placeholder="Buscar por nombre o documento…" aria-label="Buscar">
+    {% if con_hoja %}
+    <a class="boton sec peq" target="_blank" href="{{ url_for('accesos.todas') }}">🖨 Imprimir todas las hojas ({{ con_hoja|length }})</a>
+    {% endif %}
+  </div>
+  <table>
+    <thead><tr><th>Nombre</th><th>Documento</th><th>Tipo</th><th></th></tr></thead>
+    <tbody>
+    {% for t in trabajadores %}
+      <tr data-buscar="{{ (t.nombre ~ t.documento)|lower }}"{% if not t.activo %} class="de-baja"{% endif %}>
+        <td>{{ t.nombre }}{% if not t.activo %} <span class="etq mal">de baja</span>{% endif %}</td>
+        <td class="doc">{{ t.documento }}</td>
+        <td><span class="etq">{{ t.tipo }}</span></td>
+        <td class="botones">
+          {% if t.activo and t.documento in con_hoja %}
+          <a class="boton peq" href="{{ url_for('accesos.guardado', doc=t.documento) }}" title="Hoja para imprimir y mensaje de WhatsApp">🖨 Hoja · WhatsApp</a>
+          {% endif %}
+          <a class="boton sec peq" target="_top" href="{{ enlace_nominas(t) }}">Nóminas</a>
+          <a class="boton sec peq" href="{{ url_for('trabajadores.ficha', doc=t.documento) }}">Editar</a>
+          {% if t.activo %}{{ p.nueva_password(t, 'peq sec') }}{% endif %}
+          <a class="boton sec peq borrar" href="{{ url_for('trabajadores.confirmar_borrado', doc=t.documento) }}">Borrar</a>
+        </td>
+      </tr>
+    {% else %}
+      <tr><td colspan="4" class="nota">Todavía no hay trabajadores.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

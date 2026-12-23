@@ -1,0 +1,8 @@
+{% extends 'base.html' %}
+{% block contenido %}
+<div class="tarjeta estrecha">
+  <h1>No se ha podido</h1>
+  <p data-motivo>{{ texto }}</p>
+  <a class="boton" href="{{ url_for('trabajadores.lista') }}">Ir al inicio del panel</a>
+</div>
+{% endblock %}

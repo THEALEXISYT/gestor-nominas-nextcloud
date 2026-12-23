@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="295" viewBox="0 0 1000 295" role="img" aria-label="Payslip manager for Nextcloud: everyone sees only their own" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif">
+<title>Payslip manager for Nextcloud: everyone sees only their own</title>
+<style>
+.a{animation:sube 3.6s ease-in-out infinite}
+.b{animation:sube 3.6s ease-in-out .6s infinite}
+.c{animation:sube 3.6s ease-in-out 1.2s infinite}
+@keyframes sube{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@media (prefers-reduced-motion:reduce){.a,.b,.c{animation:none}}
+</style>
+<rect width="1000" height="295" rx="20" fill="#111a33"/>
+<g class="a"><rect x="360" y="48" width="74" height="96" rx="10" fill="#8ab4ff"/><path d="M376 76h42M376 96h42M376 116h26" stroke="#111a33" stroke-width="7" stroke-linecap="round"/></g><g class="b"><rect x="463" y="40" width="74" height="96" rx="10" fill="#ffffff"/><path d="M479 68h42M479 88h42M479 108h26" stroke="#111a33" stroke-width="7" stroke-linecap="round"/></g><g class="c"><rect x="566" y="48" width="74" height="96" rx="10" fill="#5eead4"/><path d="M582 76h42M582 96h42M582 116h26" stroke="#111a33" stroke-width="7" stroke-linecap="round"/></g>
+<text x="500" y="208" font-size="50" fill="#ffffff" font-weight="800" text-anchor="middle" >Payslip manager <tspan fill="#6ea8ff">for Nextcloud</tspan></text>
+<text x="500" y="256" font-size="22" fill="#b6c2de" font-weight="400" text-anchor="middle" >Delivers each payslip to its owner by identity document</text>
+<circle cx="80" cy="70" r="9" fill="#5eead4"/><circle cx="915" cy="60" r="14" fill="#ffd166"/><circle cx="868" cy="132" r="6" fill="#5eead4"/><circle cx="142" cy="142" r="5" fill="#ffd166"/>
+</svg>

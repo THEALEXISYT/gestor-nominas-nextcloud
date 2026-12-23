@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% set seccion = 'trabajadores' %}
+{% import '_piezas.html' as p with context %}
+{% block contenido %}
+<div class="msg ok">{{ a.titulo }}: <b>{{ a.ficha.nombre }}</b></div>
+{% if a.aviso %}<div class="msg aviso">{{ a.aviso }}</div>{% endif %}
+<div class="tarjeta">
+  <h1>Datos de acceso</h1>
+  <div class="dato"><label>Usuario</label><div class="grande">{{ a.ficha.documento }}</div></div>
+  <div class="dato"><label>Contraseña</label><div class="grande">{{ a.password }}</div></div>
+  <p class="nota">La hoja y el mensaje también quedan en la nube, en <i>{{ carpeta }} › Accesos de trabajadores</i>, siempre con la
+  contraseña vigente: los de una anterior se borran. Puedes volver a sacarlos con el botón <b>Hoja · WhatsApp</b> de la lista.</p>
+  <div class="acciones">
+    <a class="boton" target="_blank" href="{{ url_for('accesos.hoja_reciente', token=token) }}">🖨 Imprimir hoja</a>
+    <button type="button" class="sec" id="copiar">📋 Copiar mensaje para WhatsApp</button>
+    {{ p.volver() }}
+  </div>
+  <div class="aparte">{{ p.mensaje_whatsapp(mensaje) }}</div>
+</div>
+{% endblock %}

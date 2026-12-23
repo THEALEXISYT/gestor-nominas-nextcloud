@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% set seccion = 'nominas' %}
+{% import '_piezas.html' as p with context %}
+{% block contenido %}
+{% if informe is defined %}
+<div class="tarjeta">
+  <h1>Resultado</h1>
+  {% if informe %}
+  <div class="msg {{ 'aviso' if informe.apartados or informe.fallidos else 'ok' }}">{% for n, que in informe.resumen %}{{ n }} {{ que }}{{ ' · ' if not loop.last }}{% endfor %}</div>
+  <pre>{{ informe.texto() }}</pre>
+  <p class="nota">Este informe también queda guardado en la nube, en <i>{{ carpeta }} › Informes de reparto</i>. Lo no repartido está en
+  <i>{{ carpeta }} › Revisar a mano</i>.</p>
+  {% else %}
+  <p>No se encontró nada que repartir.</p>
+  {% endif %}
+</div>
+{% endif %}
+<div class="tarjeta">
+  <h1>Repartir nóminas</h1>
+  <p class="nota">Suelta los PDF de la gestoría (uno con todas o uno por persona). Cada nómina va a la carpeta de su trabajador según su
+  DNI/NIE/pasaporte.<br>También <b>contratos, certificados de empresa, finiquitos…</b> (PDF, Word o foto): se guardan enteros en la
+  carpeta del trabajador, junto a los años de las nóminas.</p>
+  <form method="post" action="{{ url_for('nominas.subir') }}" enctype="multipart/form-data" data-enviando="Repartiendo…" data-uno-a-uno>
+    {{ p.csrf() }}
+    {{ p.zona('archivos', 'Arrastra aquí las nóminas y documentos', '.pdf,.docx,.odt,.jpg,.jpeg,.png,.tif,.tiff,.heic,.heif,.webp', varios=True) }}
+    <div class="fila mes">
+      <div><label for="mes">Mes de las nóminas</label><input type="month" name="mes" id="mes" placeholder="2026-03">
+        <div class="ayuda">Si lo dejas vacío, se lee de la nómina</div></div>
+      <div><label class="opcion"><input type="checkbox" name="extra"> <span>Es una paga extra</span></label><div class="ayuda"></div></div>
+      <div><button>Repartir</button><div class="ayuda"></div></div>
+    </div>
+  </form>
+</div>
+<div class="tarjeta">
+  <div class="titular centrado">
+    <h2>Historial</h2>
+    <input id="buscar" class="derecha" placeholder="Buscar por nombre o documento…" aria-label="Buscar">
+  </div>
+  <p class="nota">Cada usuario creado y cada archivo guardado, con la carpeta donde está. Lo más reciente, arriba.</p>
+  <div data-actividad="{{ url_for('nominas.al_dia') }}">{% include '_actividad.html' %}</div>
+</div>
+{% endblock %}

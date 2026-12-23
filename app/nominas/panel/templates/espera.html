@@ -1,0 +1,10 @@
+{% extends 'base.html' %}
+{% block refresco %}<noscript><meta http-equiv="refresh" content="3"></noscript>{% endblock %}
+{% block contenido %}
+<div class="tarjeta estrecha" data-espera>
+  <h1>{{ titulo }}…</h1>
+  {% if avance %}<p><strong>{{ avance[0] }}: {{ avance[1] }} de {{ avance[2] }}</strong></p>{% endif %}
+  <p>Puede tardar unos minutos. Esta página se actualiza sola.</p>
+  <p class="nota">Puedes cerrarla: el trabajo sigue en marcha.</p>
+</div>
+{% endblock %}

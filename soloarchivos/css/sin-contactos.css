@@ -1,0 +1,4 @@
+/* La nube es para archivos: nadie necesita el menú de contactos. */
+#contactsmenu {
+	display: none !important;
+}

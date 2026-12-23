@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% set seccion = 'trabajadores' %}
+{% import '_piezas.html' as p with context %}
+{% block contenido %}
+<div class="tarjeta">
+  <h1>Hoja y mensaje de {{ t.nombre }}</h1>
+  {% if hay_hoja %}
+  <p class="nota">Con su contraseña vigente.</p>
+  <div class="acciones">
+    <a class="boton" target="_blank" href="{{ url_for('accesos.hoja_guardada', doc=t.documento) }}">🖨 Imprimir hoja</a>
+    {% if mensaje %}<button type="button" class="sec" id="copiar">📋 Copiar mensaje para WhatsApp</button>{% endif %}
+    {{ p.volver() }}
+  </div>
+  {% if mensaje %}<div class="aparte">{{ p.mensaje_whatsapp(mensaje) }}</div>{% endif %}
+  {% else %}
+  <p>No hay ninguna hoja guardada (puede que se borrara). Dale una contraseña nueva y se crean otra vez.</p>
+  <div class="acciones">{% if t.activo %}{{ p.nueva_password(t, texto='Darle contraseña nueva') }}{% endif %}{{ p.volver() }}</div>
+  {% endif %}
+</div>
+{% endblock %}

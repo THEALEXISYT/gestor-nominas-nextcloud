@@ -1,0 +1,6 @@
+.env
+config.ini
+salida/
+__pycache__/
+.coverage
+.*_cache/

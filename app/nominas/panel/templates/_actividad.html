@@ -1,0 +1,29 @@
+{% for que, van, total in marchas %}
+<div class="msg aviso" data-en-marcha>
+  {% if total > 1 %}
+  <strong>⏳ {{ que }}: {{ van }} de {{ total }}</strong>
+  <progress max="{{ total }}" value="{{ van }}"></progress>
+  {% else %}
+  <strong>⏳ {{ que }}…</strong>
+  <progress></progress>
+  {% endif %}
+</div>
+{% endfor %}
+<p><strong>Hoy:</strong> {{ usuarios_hoy }} usuarios creados · {{ nominas_hoy }} nóminas guardadas · {{ documentos_hoy }} documentos guardados</p>
+{% if historial %}
+<table>
+  <thead><tr><th>Cuándo</th><th>Qué</th><th>Quién</th><th></th></tr></thead>
+  <tbody>
+  {% for a in historial %}
+    <tr data-buscar="{{ (a.nombre ~ a.documento)|lower }}">
+      <td>{{ a.fecha[8:10] }}/{{ a.fecha[5:7] }} {{ a.fecha[11:16] }}</td>
+      <td>{{ a.titulo }}{% if a.detalle %} <span class="etq">{{ a.detalle }}</span>{% endif %}</td>
+      <td>{% if a.documento %}{{ a.nombre }} <span class="doc">{{ a.documento }}</span>{% endif %}</td>
+      <td class="botones"><a class="boton sec peq" target="_top" href="{{ a.enlace }}" title="{{ a.carpeta }}">Abrir carpeta</a></td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p class="nota">Todavía no hay nada. Aparecerá aquí en cuanto se cree un usuario o se guarde un archivo.</p>
+{% endif %}

@@ -1,0 +1,6 @@
+{% extends 'base.html' %}
+{% set seccion = 'trabajadores' %}
+{% block contenido %}
+<div class="msg ok">Se ha borrado a <b>{{ nombre }}</b> y sus datos.</div>
+<a class="boton" href="{{ url_for('trabajadores.lista') }}">Volver a la lista</a>
+{% endblock %}

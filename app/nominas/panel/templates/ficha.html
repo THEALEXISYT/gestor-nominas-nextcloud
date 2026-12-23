@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% set seccion = 'trabajadores' %}
+{% import '_piezas.html' as p with context %}
+{% block contenido %}
+<div class="tarjeta">
+  <h1>{{ t.nombre }}</h1>
+  <div class="dato"><label>Usuario (es su documento)</label><div class="grande">{{ t.documento }}</div></div>
+  {% if otros_grupos %}<div class="dato"><label>Además está en</label>{% for g in otros_grupos %}<span class="etq">{{ g }}</span> {% endfor %}</div>{% endif %}
+  {% if protegida %}
+  <p>Además de sus nóminas usa la nube para otras cosas. Las ve como cualquiera, pero sus datos y su contraseña
+  no se cambian desde aquí: lo hace un administrador desde Nextcloud.</p>
+  <div class="acciones">
+    <a class="boton sec" target="_top" href="{{ enlace_nominas(t) }}">Ver sus nóminas</a>
+    {{ p.volver() }}
+  </div>
+  {% else %}
+
+  <details{% if msg and msg[0] == 'confirmar' %} open{% endif %}>
+    <summary>¿El documento está mal? Corregirlo</summary>
+    <form method="post" action="{{ url_for('trabajadores.corregir_documento', doc=t.documento) }}"
+      data-confirmar="¿Cambiar el documento de {{ t.nombre }}? Su usuario pasará a ser el documento nuevo, con contraseña nueva. Sus nóminas se conservan.">
+      {{ p.csrf() }}
+      <div class="fila editar">
+        <div><label for="docnuevo">Documento correcto</label>{{ p.campo_documento('docnuevo', request.form.documento) }}</div>
+        <div><button>Corregir documento</button><div class="ayuda"></div></div>
+      </div>
+      {{ p.confirmar_pasaporte(msg) }}
+      <label class="opcion"><input type="checkbox" name="recordar"{% if request.form.recordar %} checked{% endif %}>
+        <span>El número anterior <b>también era suyo</b> (un NIE que ha pasado a DNI, o la gestoría lo sigue poniendo así): lo
+        que llegue con él irá a esta ficha. No lo marques si ese número era de otra persona.</span></label>
+      <p class="nota">Su usuario pasa a ser el documento correcto, con <b>contraseña nueva</b> (sale su hoja nueva). Sus nóminas
+      pasan a la carpeta nueva. Si ese documento ya estaba dado de alta, se juntan las nóminas de los dos.</p>
+    </form>
+  </details>
+
+  <form method="post" action="{{ url_for('trabajadores.cambiar_nombre', doc=t.documento) }}">
+    {{ p.csrf() }}
+    <div class="fila editar">
+      <div><label for="nombre">Nombre y apellidos</label><input name="nombre" id="nombre" required value="{{ t.nombre }}"></div>
+      <div><button>Guardar cambios</button></div>
+    </div>
+  </form>
+
+  <p class="aparte"><b>Estado:</b>
+  {% if t.activo %}<span class="ok">activo</span>: puede entrar a ver sus nóminas.
+  {% else %}<span class="mal">de baja</span>: no puede entrar. Sus nóminas se conservan.{% endif %}</p>
+
+  <div class="acciones">
+    {% if t.activo %}{{ p.nueva_password(t) }}{% endif %}
+    <form method="post" action="{{ url_for('trabajadores.estado', doc=t.documento) }}"
+      data-confirmar="{{ '¿Dar de BAJA a ' ~ t.nombre ~ '? No podrá entrar, pero sus nóminas se conservan.' if t.activo else '¿Reactivar a ' ~ t.nombre ~ '?' }}">
+      {{ p.csrf() }}<input type="hidden" name="activo" value="{{ '0' if t.activo else '1' }}">
+      <button class="sec">{{ 'Dar de baja' if t.activo else 'Reactivar' }}</button>
+    </form>
+    <a class="boton sec" target="_top" href="{{ enlace_nominas(t) }}">Ver sus nóminas</a>
+    {{ p.volver() }}
+    <a class="boton sec borrar" href="{{ url_for('trabajadores.confirmar_borrado', doc=t.documento) }}">Borrar trabajador…</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

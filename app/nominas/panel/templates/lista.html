@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% set seccion = 'trabajadores' %}
+{% import '_piezas.html' as p with context %}
+{% block contenido %}
+<div class="tarjeta">
+  <h1>Dar de alta a muchos a la vez</h1>
+  <p class="nota">Sube un <b>CSV</b> o un <b>Excel (.xlsx)</b> con una fila por trabajador y estas columnas: <b>documento</b> (DNI, NIE
+  o pasaporte), <b>nombre</b> y <b>apellidos</b>. Vale tal como sale de otros programas: la columna puede llamarse DNI, NIF o
+  Pasaporte, el nombre puede venir entero en una sola («Trabajador», «Apellidos y nombre») y las demás columnas se ignoran.
+  <a href="{{ url_for('listas.plantilla') }}">Descargar plantilla</a>.</p>
+  <p class="nota">A quien ya tenga usuario no se le cambia nada. Los documentos que no cuadran no se dan de alta y se te dice en qué
+  fila están.</p>
+  <form method="post" enctype="multipart/form-data" data-enviando="Enviando…">
+    {{ p.csrf() }}
+    {{ p.zona('lista', 'Arrastra aquí la lista', '.csv,.xlsx,.xlsm') }}
+    <div class="acciones"><button>Dar de alta a todos</button>{{ p.volver() }}</div>
+  </form>
+</div>
+{% endblock %}

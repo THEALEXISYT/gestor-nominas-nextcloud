@@ -1,0 +1,38 @@
+{% macro csrf() %}<input type="hidden" name="csrf" value="{{ session.csrf }}">{% endmacro %}
+
+{% macro campo_documento(id, valor='') %}
+<input name="documento" id="{{ id }}" required value="{{ valor }}" placeholder="X1234567L" data-documento>
+<div class="ayuda" data-ayuda="{{ id }}"></div>
+{% endmacro %}
+
+{# Solo cuando el servidor ha dudado: ver _problema en trabajadores.py #}
+{% macro confirmar_pasaporte(msg) %}
+{% if msg and msg[0] == 'confirmar' %}
+<label class="opcion"><input type="checkbox" name="confirmado"> <span>Es su pasaporte: lo he comprobado</span></label>
+{% endif %}
+{% endmacro %}
+
+{% macro volver(texto='Volver a la lista') %}
+<a class="boton sec" href="{{ url_for('trabajadores.lista') }}">{{ texto }}</a>
+{% endmacro %}
+
+{# El nombre va en data-confirmar, nunca dentro de código: puede venir de un PDF #}
+{% macro nueva_password(t, clase='', texto='Nueva contraseña') %}
+<form method="post" action="{{ url_for('trabajadores.nueva_password', doc=t.documento) }}"
+  data-confirmar="¿Dar una contraseña NUEVA a {{ t.nombre }}? La anterior dejará de funcionar.">
+  {{ csrf() }}<button class="{{ clase }}">{{ texto }}</button>
+</form>
+{% endmacro %}
+
+{% macro zona(nombre, titulo, acepta, varios=False) %}
+<label class="zona" data-zona>📄 <b>{{ titulo }}</b> o pulsa para elegir
+  <input type="file" name="{{ nombre }}" accept="{{ acepta }}" required hidden{% if varios %} multiple{% endif %}>
+  <span class="ayuda elegidos"></span>
+</label>
+{% endmacro %}
+
+{% macro mensaje_whatsapp(mensaje) %}
+<label for="mensaje">Mensaje (se puede pegar en WhatsApp o en un SMS)</label>
+<textarea id="mensaje" rows="14" readonly>{{ mensaje }}</textarea>
+<div id="copiado" class="ayuda ok"></div>
+{% endmacro %}

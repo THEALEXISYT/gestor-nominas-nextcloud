@@ -1,0 +1,83 @@
+# Nóminas · reparto de nóminas y documentos de los trabajadores en Nextcloud. Ver README.md.
+#
+#   panel     Web de gestión (alta de trabajadores, hojas de acceso, subir nóminas). Es una app de Nextcloud
+#             (AppAPI): se abre DENTRO de la nube, en https://tu-nube/index.php/apps/app_api/proxy/nominas/,
+#             para quien esté en el grupo «gestion-nominas». Nextcloud llega a él por NOMINAS_IP:NOMINAS_PUERTO;
+#             sin el secreto que comparte con Nextcloud no responde a nadie (401). Se registra solo al arrancar.
+#   ordenes   Único contenedor con acceso a Docker; solo ejecuta unas pocas órdenes de «occ» (ver app/nominas/ordenes.py).
+#   reparto   Cada 15 s mira «Gestion de nominas/Subir nominas aqui» y reparte; una vez por hora, repaso general.
+#
+# Va APARTE del stack «nextcloud»: no lo modifica ni toca sus datos. Habla con la nube como un usuario más,
+# por dentro (NEXTCLOUD_URL_INTERNA). La imagen se construye desde app/ al desplegar.
+# Las variables van en un archivo .env o en el entorno del stack; ver .env.example.
+
+x-nominas: &nominas
+  build: ./app
+  image: nominas:local
+  pull_policy: build        # se construye siempre desde app/ al desplegar: un cambio en el código llega al volver a desplegar
+  restart: unless-stopped
+  security_opt: [no-new-privileges:true]
+  cap_drop: [ALL]
+  # Topes para no molestar a Nextcloud ni al resto de la VM: en reposo no gasta casi nada; el pico es el OCR
+  cpus: 4.0
+  cpu_shares: 512            # si la máquina va cargada, los demás van antes
+  mem_limit: 2560m
+  logging:
+    driver: json-file
+    options: { max-size: "10m", max-file: "5" }
+  environment: &entorno
+    TZ: Europe/Madrid
+    OMP_THREAD_LIMIT: "1"                  # un hilo por proceso de OCR; se leen NOMINAS_OCR_ARCHIVOS (3) a la vez
+    NOMINAS__nextcloud__url: ${NEXTCLOUD_URL_INTERNA:?Falta NEXTCLOUD_URL_INTERNA}
+    NOMINAS__nextcloud__url_publica: ${NEXTCLOUD_URL:?Falta NEXTCLOUD_URL}
+    NOMINAS__nextcloud__admin_usuario: ${NEXTCLOUD_ADMIN:?Falta NEXTCLOUD_ADMIN}
+    NOMINAS__nextcloud__admin_password: ${NEXTCLOUD_ADMIN_PASSWORD:?Falta NEXTCLOUD_ADMIN_PASSWORD}
+    NOMINAS__nextcloud__cuenta_servicio_password: ${SERVICIO_PASSWORD:?Falta SERVICIO_PASSWORD}
+    NOMINAS__hoja__empresa: ${EMPRESA:-Mi empresa}
+    NOMINAS__hoja__direccion_visible: ${DIRECCION_VISIBLE:?Falta DIRECCION_VISIBLE}
+    # Dirección por la que Nextcloud llega al panel (registro en AppAPI)
+    NOMINAS_APPAPI_HOST: ${NOMINAS_IP:?Falta NOMINAS_IP}
+  volumes:
+    - datos:/app/salida                             # registro de lo repartido y secreto de AppAPI
+
+services:
+  panel:
+    <<: *nominas
+    command: ["panel"]
+    depends_on: [ordenes]
+    environment:
+      <<: *entorno
+      NOMINAS__nextcloud__occ: python -m nominas.ordenes   # registrarse en AppAPI y cerrar sesiones en las bajas
+    volumes:
+      - datos:/app/salida
+      - canal:/run/nominas
+    ports:
+      - "${NOMINAS_IP:?Falta NOMINAS_IP}:${NOMINAS_PUERTO:-5050}:5050"   # solo para Nextcloud (ver arriba)
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; urllib.request.urlopen('http://127.0.0.1:5050/heartbeat', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  reparto:
+    <<: *nominas
+    command: ["reparto"]
+
+  # El único con acceso a Docker. No abre archivos, no tiene red ni contraseñas, y solo acepta las órdenes de app/nominas/ordenes.py
+  ordenes:
+    <<: *nominas
+    command: ["ordenes"]
+    network_mode: none
+    read_only: true
+    cpus: 0.5
+    mem_limit: 128m
+    environment:
+      TZ: Europe/Madrid
+      NOMINAS_ORDENES_OCC: docker exec -u www-data ${NEXTCLOUD_CONTENEDOR:-nextcloud-app-1} php occ
+    volumes:
+      - canal:/run/nominas
+      - /var/run/docker.sock:/var/run/docker.sock
+
+volumes:
+  canal:
+  datos:
