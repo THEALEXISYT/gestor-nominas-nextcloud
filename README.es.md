@@ -86,29 +86,11 @@ Las variables van en un archivo `.env` junto a `docker-compose.yml`, que no se s
 | `DIRECCION_VISIBLE` · `EMPRESA` | Lo que se imprime en las hojas y se ve en el panel |
 | `NEXTCLOUD_CONTENEDOR` | Contenedor de Nextcloud para `occ` (`nextcloud-app-1`) |
 
-## Preparación de la nube (una vez)
+## Instalación
 
-Solo **añade**; no borra ni cambia nada de lo que ya hay. Desde la consola de `nextcloud-app-1` (usuario `www-data`):
+Guía paso a paso: [**INSTALACION.md**](INSTALACION.md).
 
-```sh
-php occ group:add trabajadores
-php occ group:add --display-name "Gestión de nóminas" gestion-nominas
-php occ user:add --generate-password --display-name "Nóminas" gestion-nominas
-php occ config:app:set core shareapi_exclude_groups --value=yes             # los trabajadores no pueden compartir
-php occ config:app:set core shareapi_exclude_groups_list --value='["trabajadores"]'
-php occ config:system:set ratelimit_overwrite files_sharing.shareapi.createshare user limit --value=2000 --type=integer
-php occ config:system:set ratelimit_overwrite files_sharing.shareapi.createshare user period --value=600 --type=integer
-php occ app:install external                                                # icono del panel en el menú
-php occ user:add --display-name "Nóminas (admin)" --group admin nominas-admin  # → NEXTCLOUD_ADMIN_PASSWORD
-php occ user:resetpassword gestion-nominas                                  # ponerle contraseña
-php occ user:auth-tokens:add gestion-nominas                                # → SERVICIO_PASSWORD
-```
-
-Luego, en la nube: añadir a quien vaya a gestionar al grupo **Gestión de nóminas**, y en *Administración › Sitios externos* un enlace «Gestión de nóminas» a `https://tu-nube/index.php/apps/app_api/proxy/nominas/` solo para ese grupo (se abre dentro de la nube).
-
-La app AppAPI (*app_api*) viene con Nextcloud; el panel crea solo su daemon y su app al arrancar. Para quitarla: `php occ app_api:app:unregister nominas` y `php occ app_api:daemon:unregister nominas`.
-
-Las carpetas (*Gestion de nominas*, *Trabajadores*) las crea el propio reparto la primera vez.
+La app AppAPI (*app_api*) viene con Nextcloud; el panel crea solo su daemon y su app al arrancar. Para quitarla: `php occ app_api:app:unregister nominas` y `php occ app_api:daemon:unregister nominas`. Las carpetas (*Gestion de nominas*, *Trabajadores*) las crea el propio reparto la primera vez.
 
 ## La nube, solo para archivos
 
@@ -139,21 +121,13 @@ El usuario de cada trabajador es su DNI: sin esos dos últimos ajustes, cualquie
 
 Y dos cosas para todos: `CarpetasFijas` no deja borrar, mover ni renombrar a mano las carpetas que usa el programa, y `PantallaSencilla` quita el menú de contactos.
 
-Se instala o actualiza copiando la carpeta. Se desactiva antes: si no, la nube entera se queda pidiendo actualizarse.
-
-```sh
-docker exec -u www-data nextcloud-app-1 php occ app:disable soloarchivos  # solo al actualizar
-sleep 65  # PHP tarda hasta un minuto en olvidar la versión anterior
-docker cp soloarchivos nextcloud-app-1:/var/www/html/custom_apps/
-docker exec -u www-data nextcloud-app-1 php occ app:enable soloarchivos
-```
+Cómo se instala y actualiza: [INSTALACION.md](INSTALACION.md#3-instalar-la-app-soloarchivos).
 
 Lo que se ha probado, y lo que no: [PRUEBAS.md](PRUEBAS.md).
 
-## Despliegue
+## Actualizar
 
 ```sh
-cp .env.example .env   # y rellenarlo
 docker compose up -d --build
 ```
 

@@ -29,12 +29,7 @@ Everyone can view and download only their own documents, on mobile too.</p>
 
 ## Getting started
 
-It needs Nextcloud 35 and Docker. Set up the cloud once, as described in the [Spanish guide](README.es.md), then:
-
-```sh
-cp .env.example .env   # fill it in
-docker compose up -d --build
-```
+It needs Nextcloud 35 and Docker on the same machine. Follow the [step-by-step installation guide](INSTALACION.md) (in Spanish).
 
 ## More
 
