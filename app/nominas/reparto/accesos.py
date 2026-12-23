@@ -5,6 +5,7 @@ import re
 from ..claves import generar_password
 from ..impresos.hoja_acceso import hojas_pdf
 from ..impresos.mensaje import mensaje
+from . import actividad
 from .carpetas import ACCESOS
 from .protegidas import es_protegida, exigir_solo_trabajador
 from .turno import turno_de_cuentas
@@ -58,4 +59,5 @@ def nueva_password(g, ficha):
         guardar(g, ficha, password)
     g.nc.cerrar_sesiones(ficha["uid"])
     g.nc.compartir_con_trabajador(ficha["uid"])
+    actividad.anotar(actividad.PASSWORD, g.nc.carpeta_trabajador(ficha["uid"]), ficha)
     return password

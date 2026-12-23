@@ -15,8 +15,10 @@ def cambiar_nombre(g, ficha, nombre):
     with turno(esperar=False):
         antes = g.nc.carpeta_trabajador(ficha["uid"])
         g.nc.renombrar_trabajador(ficha["uid"], nombre)
-        doc = ficha["documento"]
-        actividad.corregir(doc, doc, nombre, antes, g.nc.carpeta_trabajador(ficha["uid"]))
+        doc, despues = ficha["documento"], g.nc.carpeta_trabajador(ficha["uid"])
+        actividad.corregir(doc, doc, nombre, antes, despues)
+        nueva = {**ficha, "nombre": nombre}
+        actividad.anotar(actividad.NOMBRE, despues, nueva, f"antes «{ficha['nombre']}»")
 
 
 def dar_de_baja(g, ficha):
@@ -24,12 +26,14 @@ def dar_de_baja(g, ficha):
     exigir_solo_trabajador(g, ficha["uid"])
     g.nc.activar_usuario(ficha["uid"], False)
     g.nc.cerrar_sesiones(ficha["uid"])
+    actividad.anotar(actividad.BAJA, g.nc.carpeta_trabajador(ficha["uid"]), ficha)
 
 
 def reactivar(g, ficha):
     exigir_solo_trabajador(g, ficha["uid"])
     g.nc.activar_usuario(ficha["uid"], True)
     g.nc.compartir_con_trabajador(ficha["uid"])
+    actividad.anotar(actividad.REACTIVADO, g.nc.carpeta_trabajador(ficha["uid"]), ficha)
 
 
 def corregir_documento(g, ficha, nuevo, password, recordar):
@@ -49,6 +53,8 @@ def corregir_documento(g, ficha, nuevo, password, recordar):
             g.nc.pasar_archivos(carpeta, g.ruta(REVISAR, nombre_carpeta(ficha["nombre"], nuevo)))
         accesos.borrar(g, viejo)
         pendientes.actualizar(g, g.nc.trabajadores())
+        detalle = f"antes {viejo}" + ", juntado con el que ya había" * bool(juntados)
+        actividad.anotar(actividad.CORREGIDO, despues, {**ficha, "documento": nuevo}, detalle)
     return juntados
 
 
@@ -72,6 +78,7 @@ def borrar_trabajador(g, ficha):
         g.nc.borrar_usuario(uid)
         quitar_alias(doc)
         actividad.olvidar(doc)
+        actividad.anotar(actividad.BORRADO, detalle="sus datos se han eliminado")  # sin decir de quién
         g.nc.olvidar_carpetas()
         pendientes.actualizar(g, g.nc.trabajadores())
 

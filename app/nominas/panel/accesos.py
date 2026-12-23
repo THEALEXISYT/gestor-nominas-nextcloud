@@ -7,7 +7,7 @@ from pypdf import PdfReader, PdfWriter
 
 from ..impresos.hoja_acceso import hojas_pdf
 from ..impresos.mensaje import mensaje
-from ..reparto import accesos
+from ..reparto import accesos, actividad
 from .caducos import Caducos
 from .comunes import gestion, pdf, trabajador_o_404, usuario
 
@@ -26,6 +26,10 @@ def _reciente_o_404(token):
     return _recientes.buscar(token, usuario()) or abort(404)
 
 
+def _consultada(ficha, como):
+    actividad.anotar(actividad.HOJA, ficha=ficha, detalle=como)
+
+
 @bp.get("/acceso/<token>")
 def reciente(token):
     a = _reciente_o_404(token)
@@ -37,6 +41,7 @@ def reciente(token):
 @bp.get("/acceso/<token>/hoja.pdf")
 def hoja_reciente(token):
     a = _reciente_o_404(token)
+    _consultada(a["ficha"], "descargada")
     return pdf(hojas_pdf([(a["ficha"], a["password"])], gestion().cfg), f"acceso_{a['ficha']['documento']}.pdf")
 
 
@@ -45,6 +50,8 @@ def guardado(doc):
     g, t = gestion(), trabajador_o_404(doc)
     hoja = accesos.visibles(g, {t["documento"]: t}).get(t["documento"], {})
     texto = g.nc.bajar_texto(hoja["txt"]) if "txt" in hoja else ""
+    if texto:
+        _consultada(t, "vista en pantalla")
     return render_template("acceso_guardado.html", t=t, hay_hoja="pdf" in hoja, mensaje=texto)
 
 
@@ -52,6 +59,7 @@ def guardado(doc):
 def hoja_guardada(doc):
     g, t = gestion(), trabajador_o_404(doc)
     ruta = accesos.visibles(g, {t["documento"]: t}).get(t["documento"], {}).get("pdf") or abort(404)
+    _consultada(t, "descargada")
     return pdf(g.nc.bajar(ruta), f"acceso_{t['documento']}.pdf")
 
 
@@ -68,4 +76,5 @@ def todas():
     if not junto.pages:
         abort(404)
     junto.write(salida)
+    actividad.anotar(actividad.HOJA, detalle="todas las hojas descargadas")
     return pdf(salida.getvalue(), "hojas_de_acceso.pdf")

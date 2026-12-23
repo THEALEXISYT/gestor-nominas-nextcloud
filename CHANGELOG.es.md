@@ -19,3 +19,5 @@ Los textos y el aspecto (colores, logo, letra, hoja de acceso, mensaje, informe 
 Arreglado: detrás de un proxy que pasa las cabeceras a minúsculas (como HAProxy), al subir desde el panel salía que la página había caducado.
 
 Ahora hay una barra de carga al subir archivos, y la pantalla de espera enseña el avance y lo que se va guardando (cuentas y archivos). El informe completo sale plegado.
+
+El historial anota ya todo lo que se hace en la app y quién lo hizo: subidas de archivos y listas, contraseñas cambiadas, hojas de acceso consultadas, correcciones de nombre y documento, bajas, reactivaciones y borrados. El registro completo se descarga para una hoja de cálculo (hasta 5 MB). Un borrado queda anotado sin ningún dato de la persona.

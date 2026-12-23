@@ -43,9 +43,10 @@ def test_corregir_y_borrar_cambian_el_historial(nube, gestion):
     ficha, _ = altas.dar_de_alta(gestion, LUIS[0], "Luis Gil Mora")
     nuevo = "87654321X"
     cambios.corregir_documento(gestion, ficha, nuevo, "Clave-de-prueba-2026", lambda *a: None)
-    assert apuntado() == [("alta", nuevo, f"Trabajadores/Luis Gil Mora ({nuevo})")]
+    carpeta = f"Trabajadores/Luis Gil Mora ({nuevo})"
+    assert apuntado() == [("alta", nuevo, carpeta), ("corregido", nuevo, carpeta)]
     cambios.borrar_trabajador(gestion, gestion.nc.trabajadores()[nuevo])
-    assert apuntado() == []
+    assert apuntado() == [("borrado", "", "")]
 
 
 def test_el_contador_se_ve_desde_fuera_y_lo_que_dejo_un_apagon_no(nube):

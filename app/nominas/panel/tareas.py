@@ -9,6 +9,7 @@ from datetime import datetime
 
 from ..avance import anotando
 from ..nube import ErrorNextcloud
+from ..reparto import actividad
 from .caducos import Caducos
 
 _cola = ThreadPoolExecutor(max_workers=1, thread_name_prefix="tarea")
@@ -18,8 +19,9 @@ log = logging.getLogger(__name__)
 
 
 class Tarea:
-    def __init__(self, titulo):
+    def __init__(self, titulo, quien=actividad.AUTOMATICO):
         self.titulo = titulo
+        self.quien = quien
         self.desde = datetime.now().isoformat(timespec="seconds")  # para enseñar lo que se va guardando
         self.terminada = False
         self.resultado = None  # adónde ir al terminar
@@ -30,6 +32,7 @@ class Tarea:
         self.avance = que, hechos, total
 
     def hacer(self, funcion, *args):
+        actividad.firmar(self.quien)
         try:
             with anotando(self.anotar):
                 self.resultado = funcion(*args)
@@ -42,7 +45,7 @@ class Tarea:
 
 def encargar(usuario, titulo, funcion, *args):
     """Pone funcion(*args) en la cola. Devuelve el token para preguntar por ella."""
-    tarea = Tarea(titulo)
+    tarea = Tarea(titulo, usuario)
     _cola.submit(tarea.hacer, funcion, *args)
     return _tareas.guardar(usuario, tarea)
 

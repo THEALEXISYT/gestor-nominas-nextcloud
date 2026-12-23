@@ -59,6 +59,7 @@ En el laboratorio (base de datos SQLite) algunos accesos simultáneos se quedaro
 | Dos meses de una plantilla inventada y sus contratos, mirando el contador | Avanza en vivo; todos los usuarios y nóminas en el historial |
 | En el navegador, lista de 300 personas | El contador avanza solo, el buscador filtra, sin errores en la consola |
 | Trabajador que pide el historial | Rechazado |
+| Clave nueva, cambio de nombre, baja, reactivación, hoja vista y borrado desde el panel | Anotados con quién lo hizo; el borrado sin datos de la persona |
 
 ## Pendiente de vigilar
 

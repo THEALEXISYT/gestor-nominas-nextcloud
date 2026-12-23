@@ -19,3 +19,5 @@ Texts and looks (colors, logo, font, access sheet, message, report and menu) are
 Fixed: behind a proxy that lowercases header names (such as HAProxy), uploading from the panel said the page had expired.
 
 There is now a loading bar while files upload, and the waiting screen shows progress and what is being saved (accounts and files). The full report comes folded.
+
+The history now records everything done in the app and who did it: files and lists uploaded, passwords changed, access sheets viewed, names and documents corrected, deactivations, reactivations and deletions. The full record can be downloaded for a spreadsheet (up to 5 MB). A deletion is noted without any data about the person.

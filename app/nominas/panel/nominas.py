@@ -8,7 +8,7 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 
-from flask import Blueprint, abort, redirect, render_template, request, url_for
+from flask import Blueprint, Response, abort, redirect, render_template, request, url_for
 
 from ..avance import en_marcha
 from ..nube import ErrorNextcloud
@@ -21,17 +21,12 @@ from ..reparto.turno import turno
 from . import tareas
 from .caducos import Caducos
 from .comunes import enlace_carpeta, gestion, usuario
+from .registro_csv import a_csv
 
 bp = Blueprint("nominas", __name__)
 
 _informes = Caducos(30 * 60)
 _EN_PANTALLA = 500  # anotaciones del historial
-_QUE = {
-    actividad.ALTA: "Usuario creado",
-    actividad.NOMINA: "Nómina guardada",
-    actividad.DOCUMENTO: "Documento guardado",
-    actividad.REVISAR: "Para revisar a mano",
-}
 
 
 @bp.get("/nominas")
@@ -58,7 +53,14 @@ def _actividad():
 
 
 def _filas(anotaciones):
-    return [{**a, "titulo": _QUE[a["que"]], "enlace": enlace_carpeta(a["carpeta"])} for a in anotaciones]
+    return [
+        {
+            **a,
+            "titulo": actividad.TITULOS.get(a["que"], a["que"]),
+            "enlace": enlace_carpeta(a["carpeta"]) if a["carpeta"] else "",
+        }
+        for a in anotaciones
+    ]
 
 
 @bp.post("/nominas")
@@ -97,6 +99,7 @@ def _repartir(g, quien, carpeta, archivos, subida):
     try:
         with turno():  # se coge antes de subir: si no, el proceso automático se los llevaría a medias
             no_subidos = _subir(g, carpeta, archivos)
+            actividad.anotar(actividad.SUBIDA, detalle=f"{len(archivos) - len(no_subidos)} de {len(archivos)}")
             informe = repartir(g)
     finally:
         shutil.rmtree(subida)
@@ -117,6 +120,13 @@ def _subir(g, carpeta, archivos):
         except ErrorNextcloud as e:
             no_subidos.append(f"{nombre}: no se ha podido subir, inténtalo otra vez ({e})")
     return no_subidos
+
+
+@bp.get("/nominas/registro.csv")
+def registro():
+    """Todo lo anotado, no solo lo que cabe en pantalla."""
+    cabeceras = {"Content-Disposition": 'attachment; filename="registro_nominas.csv"'}
+    return Response(a_csv(actividad.ultimas()), mimetype="text/csv", headers=cabeceras)
 
 
 @bp.get("/nominas/<token>")

@@ -7,7 +7,7 @@ from flask import Blueprint, Response, abort, redirect, render_template, request
 
 from ..impresos.hoja_acceso import hojas_pdf
 from ..listas import EJEMPLO, EXTENSIONES, ErrorLista, leer_trabajadores
-from ..reparto import altas
+from ..reparto import actividad, altas
 from . import tareas
 from .caducos import Caducos
 from .comunes import gestion, pdf, usuario
@@ -51,6 +51,7 @@ def subir():
 
 def _alta(g, quien, nombre, fichas, errores):
     resultado = altas.alta_de_lista(g, fichas, errores)
+    actividad.anotar(actividad.LISTA, detalle=f"{len(resultado.nuevos)} usuarios nuevos")
     return "listas.resultado", _resultados.guardar(quien, (nombre, resultado))
 
 
@@ -63,4 +64,5 @@ def resultado(token):
 @bp.get("/<token>/hojas.pdf")
 def hojas(token):
     _, r = _resultados.buscar(token, usuario()) or abort(404)
+    actividad.anotar(actividad.HOJA, detalle=f"{len(r.nuevos)} hojas nuevas descargadas")
     return pdf(hojas_pdf(r.nuevos, gestion().cfg), "hojas_de_acceso.pdf")

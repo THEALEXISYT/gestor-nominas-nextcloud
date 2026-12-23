@@ -69,8 +69,14 @@ At the bottom of **Repartir nóminas** is the **Historial** (History):
 
 - While payslips are being uploaded, a **counter** says how many users have been created and how many payslips have been saved.
   It updates on its own, also for those who did not upload them (it can take about 15 seconds to appear).
-- Each line says what was done, whose it was and when. **Abrir carpeta** (Open folder) takes you to their files.
-- The search box filters by name or document.
+- **Everything done in the app** is recorded: accounts created, files uploaded, passwords changed,
+  access sheets viewed or downloaded, corrections, deactivations and deletions.
+- Each line says what was done, whose it was, when and **who did it** (*Automático* if the automatic delivery did it).
+  **Abrir carpeta** (Open folder) takes you to their files.
+- The search box filters by name, document, action or who did it.
+- **Descargar el registro completo (Excel)** (Download the full record) gives you all of it.
+- If you delete someone, their lines go and only a note remains that a worker was deleted, without saying who.
+- What a worker does on their own in the cloud (signing in, changing their password) is not seen by the app.
 
 ## Contracts, certificates and any other document
 In the same *Subir nominas aqui* folder (or in the panel, under **Repartir nóminas**) you can drop

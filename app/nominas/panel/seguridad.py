@@ -7,6 +7,7 @@ import time
 from flask import abort, current_app, g, render_template, request, session
 
 from ..config import url_publica
+from ..reparto import actividad
 from . import appapi
 
 _INTERNAS = {"interno.heartbeat", "interno.init", "interno.enabled"}  # las llama Nextcloud, no una persona
@@ -42,6 +43,7 @@ def _identificar():
             session.clear()
             return render_template("sin_permiso.html"), 403
         session["comprobado"] = time.time()
+    actividad.firmar(uid)
     current_app.gestion.nc.olvidar_carpetas()  # quien gestiona puede haberlas renombrado a mano
     return None
 

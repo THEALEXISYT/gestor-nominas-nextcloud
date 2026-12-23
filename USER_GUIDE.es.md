@@ -69,8 +69,14 @@ Abajo en **Repartir nóminas** está el **Historial**:
 
 - Mientras se suben nóminas, un **contador** dice cuántos usuarios se han creado y cuántas nóminas van guardadas.
   Se actualiza solo, también para quien no las ha subido (puede tardar unos 15 segundos en aparecer).
-- Cada línea dice qué se ha hecho, de quién y cuándo. **Abrir carpeta** te lleva a sus archivos.
-- El buscador filtra por nombre o documento.
+- Queda **todo lo que se hace en la app**: usuarios creados, archivos subidos, contraseñas cambiadas,
+  hojas de acceso vistas o descargadas, correcciones, bajas y borrados.
+- Cada línea dice qué se ha hecho, de quién, cuándo y **quién lo ha hecho** (*Automático* si fue el reparto solo).
+  **Abrir carpeta** te lleva a sus archivos.
+- El buscador filtra por nombre, documento, acción o quién lo hizo.
+- **Descargar el registro completo (Excel)** te lo da entero.
+- Si borras a alguien, sus líneas se van y queda solo que se borró a un trabajador, sin decir a quién.
+- Lo que un trabajador haga por su cuenta en la nube (entrar, cambiarse la clave) no lo ve la app.
 
 ## Contratos, certificados y cualquier otro documento
 En la misma carpeta *Subir nominas aqui* (o en el panel, en **Repartir nóminas**) puedes soltar

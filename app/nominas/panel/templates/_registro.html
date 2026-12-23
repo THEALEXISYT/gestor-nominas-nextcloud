@@ -1,12 +1,13 @@
 <table>
-  <thead><tr><th>Cuándo</th><th>Qué</th><th>Quién</th><th></th></tr></thead>
+  <thead><tr><th>Cuándo</th><th>Qué</th><th>Trabajador</th><th>Hecho por</th><th></th></tr></thead>
   <tbody>
   {% for a in historial %}
-    <tr data-buscar="{{ (a.nombre ~ a.documento)|lower }}">
+    <tr data-buscar="{{ (a.nombre ~ ' ' ~ a.documento ~ ' ' ~ a.titulo ~ ' ' ~ a.autor)|lower }}">
       <td>{{ a.fecha[8:10] }}/{{ a.fecha[5:7] }} {{ a.fecha[11:16] }}</td>
       <td>{{ a.titulo }}{% if a.detalle %} <span class="etq">{{ a.detalle }}</span>{% endif %}</td>
       <td>{% if a.documento %}{{ a.nombre }} <span class="doc">{{ a.documento }}</span>{% endif %}</td>
-      <td class="botones"><a class="boton sec peq" target="_top" href="{{ a.enlace }}" title="{{ a.carpeta }}">Abrir carpeta</a></td>
+      <td>{{ a.autor }}</td>
+      <td class="botones">{% if a.enlace %}<a class="boton sec peq" target="_top" href="{{ a.enlace }}" title="{{ a.carpeta }}">Abrir carpeta</a>{% endif %}</td>
     </tr>
   {% endfor %}
   </tbody>
