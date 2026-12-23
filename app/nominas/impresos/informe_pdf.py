@@ -7,6 +7,8 @@ from reportlab.lib.colors import HexColor
 from reportlab.lib.utils import simpleSplit
 from reportlab.pdfgen import canvas
 
+from ..personalizar import colores
+from ..personalizar import informe as textos
 from .estilo import (
     ACENTO,
     ACENTO_CLARO,
@@ -21,8 +23,8 @@ from .estilo import (
     cabecera,
 )
 
-_MARCAS = {"✓": HexColor("#1a7f37"), "=": GRIS, "✗": HexColor("#b42318"), "⚠": ACENTO, "+": ACENTO_OSCURO}
-_FILA = HexColor("#f2f2f2")
+_MARCAS = {"✓": HexColor(colores.BIEN), "=": GRIS, "✗": HexColor(colores.MAL), "⚠": ACENTO, "+": ACENTO_OSCURO}
+_FILA = HexColor(colores.FILA_PDF)
 _ANCHO_UTIL = ANCHO - 2 * MARGEN
 
 
@@ -36,7 +38,7 @@ class _Informe:
         self.empresa, self.cuando = empresa, cuando
         self.salida = io.BytesIO()
         self.c = canvas.Canvas(self.salida, pagesize=(ANCHO, ALTO))
-        self.c.setTitle(f"Reparto de nóminas {cuando}")
+        self.c.setTitle(f"{textos.TITULO} {cuando}")
 
     def dibujar(self, resumen, secciones):
         self._pagina_nueva()
@@ -51,13 +53,13 @@ class _Informe:
 
     def _pagina_nueva(self):
         c = self.c
-        cabecera(c, "Reparto de nóminas", 62, 18)
+        cabecera(c, textos.TITULO, 62, 18)
         c.setFont(NORMAL, 10)
         c.drawRightString(ANCHO - MARGEN, ALTO - 30, self.cuando)
-        c.drawRightString(ANCHO - MARGEN, ALTO - 44, f"Página {c.getPageNumber()}")
+        c.drawRightString(ANCHO - MARGEN, ALTO - 44, textos.PAGINA.format(numero=c.getPageNumber()))
         c.setFillColor(GRIS)
         c.setFont(NORMAL, 8)
-        c.drawString(MARGEN, 20, f"{self.empresa} · Gestión de nóminas · informe automático")
+        c.drawString(MARGEN, 20, textos.PIE.format(empresa=self.empresa))
         self.y = ALTO - 92
 
     def _hueco(self, minimo):

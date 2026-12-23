@@ -7,7 +7,7 @@ from ..nube import GESTIONAR, Nextcloud
 from . import carpetas
 from .turno import turno
 
-_TEXTOS = Path(__file__).parent / "textos"
+_TEXTOS = Path(__file__).parent.parent / "personalizar" / "textos"
 _LEEME = {
     carpetas.SUBIR: "subir.md",
     carpetas.ACCESOS: "accesos.md",

@@ -47,6 +47,18 @@ docker compose up -d --build
   <img src="assets/en/reparto.svg" alt="Delivery: payslips and documents go to each person's folder and doubtful ones are set aside" width="100%">
 </p>
 
+## Step by step
+
+1. **You upload the documents**, from the panel or by dropping them into a cloud folder: payslips as PDF (one file with all of them or separate ones), contracts or certificates as PDF, Word or photo, or a list of workers as Excel or CSV.
+2. **It reads whose each one is** from their DNI, NIE or passport number.
+3. **It saves it in the owner's folder.** Payslips are sorted by year and month.
+4. **It creates the missing accounts.** If a payslip shows a DNI or NIE with no user, and the name can be read, it creates the account. With a passport or a scan, the account is created by hand or from the list.
+5. **It prepares each person's access sheet:** their name, the cloud address with its QR code, their user, their password and three steps with drawings. Also the WhatsApp message.
+6. **It leaves a delivery report** as PDF and as text: date, totals, the files received (text version only), and the identity number, name and destination of each saved item; new accounts, what was set aside and why, failures and who got no payslip that month. It contains no passwords.
+7. **It sets doubtful items aside** in *Revisar a mano* (Check by hand), for a person to decide.
+
+**It is easy to customize:** colors, logo, sheet, message, report and menu are changed in a single folder. See [how to customize it](CUSTOMIZE.md).
+
 ## Before and after
 
 |  | By hand | With the manager |
@@ -76,7 +88,7 @@ docker compose up -d --build
 
 ## More
 
-[User guide](USER_GUIDE.md) · [Technical details](TECHNICAL.md) · [Tests](TESTING.md) · [Changelog](CHANGELOG.md)
+[User guide](USER_GUIDE.md) · [Customize](CUSTOMIZE.md) · [Technical details](TECHNICAL.md) · [Tests](TESTING.md) · [Changelog](CHANGELOG.md)
 
 ## What's new
 

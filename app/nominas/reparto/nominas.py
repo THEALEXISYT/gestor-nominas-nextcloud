@@ -4,6 +4,7 @@ from collections import defaultdict
 
 from ..lectura.nominas import REPETIDA, SIN_MES
 from ..periodo import MESES, carpeta_de_mes
+from ..personalizar.informe import APARTADOS
 from . import actividad
 from .carpetas import SUBIR
 from .informe import HECHO, YA_ESTABA, linea
@@ -63,6 +64,6 @@ class Guardador:
         for (anio, mes), con_nomina in sorted(self.meses.items()):
             faltan = [f for doc, f in self.trabajadores.items() if f["activo"] and doc not in con_nomina]
             if len(con_nomina) >= 3 and faltan:
-                titulo = f"Trabajadores sin nómina en {MESES[mes - 1].lower()} {anio}"
+                titulo = APARTADOS.get("sin_nomina", "").format(mes=MESES[mes - 1].lower(), anio=anio)
                 secciones.append((titulo, sorted(f"   - {f['documento']} {f['nombre']}" for f in faltan)))
         return secciones

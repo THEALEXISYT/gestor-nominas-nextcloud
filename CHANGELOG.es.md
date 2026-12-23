@@ -13,3 +13,7 @@ Añadida la guía de instalación paso a paso (`INSTALL.es.md`).
 Los dos README quedan iguales, en español y en inglés, y los detalles técnicos pasan a `TECHNICAL.es.md`.
 
 Toda la documentación está ya en inglés y en español.
+
+Los textos y el aspecto (colores, logo, letra, hoja de acceso, mensaje, informe y menú) se cambian ahora en `app/nominas/personalizar/`, explicado en `PERSONALIZAR.es.md`. Lo que se ve no cambia.
+
+Arreglado: detrás de un proxy que pasa las cabeceras a minúsculas (como HAProxy), al subir desde el panel salía que la página había caducado.

@@ -20,6 +20,7 @@ A Python package, `nominas`, with two programs and a gatekeeper:
 | `nominas/reparto/` | From «Subir nominas aqui» (Upload payslips here) to each person's folder: accounts, saving, set-aside items, report and retries |
 | `nominas/impresos/` | The access sheet, the WhatsApp message and the PDF report |
 | `nominas/panel/` | The pages (`templates/`), their look (`static/`) and who can get in (`seguridad.py`) |
+| `nominas/personalizar/` | Texts, colors, logo, font and menu: [how to customize it](../CUSTOMIZE.md) |
 | `tests/` | Automated tests, against a fake in-memory cloud |
 
 `reparto/repartir.py` is the best place to start reading: it is a complete pass, step by step.

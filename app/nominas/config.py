@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
-MARCA = Path(__file__).parent / "marca"
+MARCA = Path(__file__).parent / "personalizar" / "marca"  # logo e icono
 SALIDA = Path(os.environ.get("NOMINAS_SALIDA", BASE / "salida"))  # registros propios; en Docker, el volumen «datos»
 PANEL = "/index.php/apps/app_api/proxy/nominas"  # el panel, dentro de la nube (AppAPI)
 

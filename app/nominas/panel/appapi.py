@@ -6,8 +6,10 @@ panel se fía de ese usuario, no pide contraseña y no responde a nadie más."""
 
 import base64
 import hmac
+import io
 import json
 import logging
+import re
 import secrets
 import threading
 import time
@@ -18,6 +20,7 @@ from ..occ import ejecutar
 _ID = "nominas"  # el de la app y el de su «daemon»
 _SECRETO = SALIDA / ".appapi_secreto"
 _INTENTOS = 5
+_FRONTERA = re.compile(rb"--([0-9A-Za-z'+_.=-]{1,70})\r\n")  # la primera línea de una subida
 
 log = logging.getLogger(__name__)
 
@@ -51,7 +54,37 @@ class Prefijo:
     def __call__(self, entorno, responder):
         if entorno.get("HTTP_AUTHORIZATION_APP_API"):
             entorno["SCRIPT_NAME"] = PANEL
+            _corregir_frontera(entorno)
         return self.wsgi(entorno, responder)
+
+
+def _corregir_frontera(entorno):
+    """Nextcloud rehace el cuerpo de las subidas, pero si la cabecera le llega en minúsculas (detrás de HAProxy)
+    no la cambia: anuncia una frontera que ya no es la del cuerpo y el formulario se lee vacío. Se usa la del
+    cuerpo."""
+    if not entorno.get("CONTENT_TYPE", "").lower().startswith("multipart/form-data"):
+        return
+    cuerpo = entorno["wsgi.input"]
+    primera = cuerpo.readline(80)
+    if frontera := _FRONTERA.fullmatch(primera):
+        entorno["CONTENT_TYPE"] = f'multipart/form-data; boundary="{frontera[1].decode()}"'
+    entorno["wsgi.input"] = io.BufferedReader(_Devuelto(primera, cuerpo))
+
+
+class _Devuelto(io.RawIOBase):
+    """Un cuerpo del que ya se ha leído el principio: se entrega otra vez y luego lo que falta."""
+
+    def __init__(self, leido, resto):
+        self.leido, self.resto = leido, resto
+
+    def readable(self):
+        return True
+
+    def readinto(self, destino):
+        trozo = self.leido[: len(destino)] if self.leido else self.resto.read(len(destino))
+        self.leido = self.leido[len(trozo) :]
+        destino[: len(trozo)] = trozo
+        return len(trozo)
 
 
 def registrar_en_segundo_plano(occ, secreto, es_nuevo, host, puerto, url_nube):

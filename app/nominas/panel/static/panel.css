@@ -1,18 +1,9 @@
-:root {
-  --acento: #2563eb; --oscuro: #1d1e20; --realce: #1d4ed8; --claro: #eef4ff; --encima: #d6e4ff;
-  --texto: #1d1e20; --gris: #666; --fondo: #f6f5f3; --caja: #fff; --borde: #c9d1db; --linea: #eef0f3; --codigo: #f6f8fa;
-  --ok: #1a7f37; --mal: #b42318; --aviso: #9a6700; --fondo-ok: #dafbe1; --fondo-mal: #ffebe9; --fondo-aviso: #fff8c5;
-  color-scheme: light;
-}
-:root[data-tema=oscuro] {
-  --realce: #8ab4ff; --claro: #1b2231; --encima: #26334d;
-  --texto: #e4e4e6; --gris: #a6a6ab; --fondo: #121315; --caja: #1c1d20; --borde: #44464d; --linea: #2e3035; --codigo: #16171a;
-  --ok: #72d98c; --mal: #ff8f85; --aviso: #eac54f; --fondo-ok: #13281a; --fondo-mal: #341a19; --fondo-aviso: #2f280f;
-  color-scheme: dark;
-}
+/* Los colores y la letra (las variables --…) se cambian en personalizar/; llegan por colores.css */
+:root { color-scheme: light; }
+:root[data-tema=oscuro] { color-scheme: dark; }
 
 * { box-sizing: border-box; }
-body { margin: 0; font: 16px Roboto, system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--fondo); color: var(--texto); }
+body { margin: 0; font: 16px var(--letra); background: var(--fondo); color: var(--texto); }
 main { max-width: 1040px; margin: 24px auto; padding: 0 16px; }
 h1 { font-size: 22px; margin: 0 0 14px; }
 h2 { font-size: 18px; margin: 0 0 12px; }
@@ -32,7 +23,7 @@ header { display: flex; flex-wrap: wrap; align-items: center; gap: 24px; padding
 header img { height: 40px; }
 header b { font-size: 18px; font-weight: 600; padding-left: 20px; border-left: 1px solid #444; }
 header a { color: #fff; text-decoration: none; }
-header a:hover { color: #93b4fd; }
+header a:hover { color: var(--suave); }
 header nav a { padding: 6px 12px; opacity: .8; }
 header nav a.activo { color: var(--acento); opacity: 1; box-shadow: inset 0 -2px 0 var(--acento); }
 header .tema, header .volver { border: 1px solid #555; border-radius: 6px; padding: 6px 14px; font-size: 14px; font-weight: 400; background: none; color: #fff; white-space: nowrap; }
@@ -71,7 +62,7 @@ textarea { font-size: 14px; line-height: 1.45; }
 .fila.alta { grid-template-columns: 1.1fr 1fr 1.4fr auto; }
 .fila.editar { grid-template-columns: 1fr auto; }
 .fila.mes { grid-template-columns: 220px 1fr auto; margin-top: 16px; }
-.zona { border: 2px dashed #93b4fd; border-radius: 10px; padding: 28px; text-align: center; background: var(--claro); cursor: pointer; font-size: 16px; font-weight: 400; color: var(--texto); }
+.zona { border: 2px dashed var(--suave); border-radius: 10px; padding: 28px; text-align: center; background: var(--claro); cursor: pointer; font-size: 16px; font-weight: 400; color: var(--texto); }
 .zona.encima { background: var(--encima); }
 .zona .elegidos { color: var(--realce); }
 
@@ -80,7 +71,7 @@ button, .boton { display: inline-block; font: inherit; font-weight: 700; padding
 button:disabled { opacity: .6; cursor: default; }
 .sec { background: var(--caja); color: var(--realce); border: 1px solid var(--realce); }
 .sec.borrar { color: var(--mal); border-color: var(--mal); }
-.peligro { background: #b42318; color: #fff; }
+.peligro { background: var(--peligro); color: #fff; }
 .peq { padding: 6px 10px; font-size: 14px; }
 .acciones { display: flex; flex-wrap: wrap; gap: 10px; margin: 14px 0; }
 

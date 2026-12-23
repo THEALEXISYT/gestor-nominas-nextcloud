@@ -47,6 +47,18 @@ docker compose up -d --build
   <img src="assets/reparto.svg" alt="Reparto: las nóminas y los documentos van a la carpeta de cada persona y lo dudoso se aparta" width="100%">
 </p>
 
+## Paso a paso
+
+1. **Subes los documentos**, desde el panel o soltándolos en una carpeta de la nube: nóminas en PDF (una con todas o sueltas), contratos o certificados en PDF, Word o foto, o una lista de trabajadores en Excel o CSV.
+2. **Lee de quién es cada uno** por su DNI, NIE o pasaporte.
+3. **Lo guarda en la carpeta de su dueño.** Las nóminas, ordenadas por año y mes.
+4. **Da de alta a quien falta.** Si en una nómina aparece un DNI o NIE sin usuario, y el nombre se lee bien, crea la cuenta. Con pasaporte o en un escaneado, el alta se hace a mano o con la lista.
+5. **Prepara la hoja de acceso de cada persona:** su nombre, la dirección de la nube con su código QR, su usuario, su contraseña y tres pasos con dibujos. También el mensaje para WhatsApp.
+6. **Deja un informe del reparto** en PDF y en texto: fecha, cifras, los archivos recibidos (solo en el de texto), y el documento, nombre y destino de cada cosa guardada; las altas, lo apartado con su motivo, los fallos y quién se ha quedado sin nómina ese mes. No lleva contraseñas.
+7. **Aparta lo dudoso** en *Revisar a mano*, para que lo decida una persona.
+
+**Se personaliza fácilmente:** colores, logo, hoja, mensaje, informe y menú se cambian en una sola carpeta. Mira [cómo personalizarlo](PERSONALIZAR.es.md).
+
 ## Antes y después
 
 |  | A mano | Con el gestor |
@@ -76,7 +88,7 @@ docker compose up -d --build
 
 ## Más
 
-[Guía de uso](USER_GUIDE.es.md) · [Detalles técnicos](TECHNICAL.es.md) · [Pruebas](TESTING.es.md) · [Historial](CHANGELOG.es.md)
+[Guía de uso](USER_GUIDE.es.md) · [Personalizar](PERSONALIZAR.es.md) · [Detalles técnicos](TECHNICAL.es.md) · [Pruebas](TESTING.es.md) · [Historial](CHANGELOG.es.md)
 
 ## Novedades
 

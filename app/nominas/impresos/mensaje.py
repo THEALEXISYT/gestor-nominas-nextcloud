@@ -1,19 +1,16 @@
-"""El mensaje para copiar y pegar en WhatsApp o en un SMS."""
+"""El mensaje para copiar y pegar en WhatsApp o en un SMS. El texto está en «personalizar/mensaje.py»."""
 
 from ..config import url_publica
+from ..personalizar.mensaje import MENSAJE
 
 
 def mensaje(ficha, password, cfg):
     hoja = cfg["hoja"]
-    return f"""\
-Hola {ficha["nombre"].split()[0]}. {hoja["empresa"]}:
-
-Tus nóminas ya están en el móvil.
-1) Entra en: {url_publica(cfg)}
-2) Usuario: {ficha["documento"]}
-3) Contraseña: {password}
-4) Abre la carpeta con tu nombre, luego el año y el mes.
-Tu contrato y tus certificados también están en tu carpeta.
-No compartas esta contraseña con nadie.
-
-Si tienes problemas, pregunta en {hoja["contacto"]}."""
+    return MENSAJE.format(
+        nombre=ficha["nombre"].split()[0],
+        empresa=hoja["empresa"],
+        direccion=url_publica(cfg),
+        usuario=ficha["documento"],
+        password=password,
+        contacto=hoja["contacto"],
+    )

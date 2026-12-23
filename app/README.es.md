@@ -20,6 +20,7 @@ Un paquete de Python, `nominas`, con dos programas y un guardián:
 | `nominas/reparto/` | De «Subir nominas aqui» a la carpeta de cada uno: altas, guardado, apartados, informe y reintentos |
 | `nominas/impresos/` | La hoja de acceso, el mensaje de WhatsApp y el informe en PDF |
 | `nominas/panel/` | Las páginas (`templates/`), su aspecto (`static/`) y quién puede entrar (`seguridad.py`) |
+| `nominas/personalizar/` | Textos, colores, logo, letra y menú: [cómo personalizarlo](../PERSONALIZAR.es.md) |
 | `tests/` | Pruebas automáticas, contra una nube de mentira en memoria |
 
 `reparto/repartir.py` es el mejor sitio para empezar a leer: es una vuelta completa, paso a paso.

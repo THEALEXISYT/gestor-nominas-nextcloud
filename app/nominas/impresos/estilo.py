@@ -8,40 +8,30 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 
 from ..config import MARCA
+from ..personalizar import colores, letras
 
-ACENTO = HexColor("#2563eb")
-ACENTO_OSCURO = HexColor("#1d4ed8")  # para texto sobre blanco: se lee mejor
-ACENTO_SUAVE = HexColor("#93b4fd")
-ACENTO_CLARO = HexColor("#eef4ff")
-OSCURO = HexColor("#1D1E20")
-GRIS = HexColor("#555555")
+ACENTO = HexColor(colores.ACENTO)
+ACENTO_OSCURO = HexColor(colores.ACENTO_OSCURO)
+ACENTO_SUAVE = HexColor(colores.ACENTO_SUAVE)
+ACENTO_CLARO = HexColor(colores.ACENTO_CLARO)
+OSCURO = HexColor(colores.OSCURO)
+GRIS = HexColor(colores.GRIS_PDF)
 
 ANCHO, ALTO = A4
 MARGEN = 36
 
-_FUENTES = {
-    "Texto": (
-        "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
-        "/System/Library/Fonts/Supplemental/Arial.ttf",
-    ),
-    "TextoNegrita": (
-        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf",
-        "/System/Library/Fonts/Supplemental/Arial Bold.ttf",
-    ),
-}
 
-
-def _fuente(nombre, de_reserva):
+def _fuente(nombre, rutas, de_reserva):
     """Una letra con tildes y eñes; si el sistema no la tiene, la de los PDF."""
-    ruta = next((r for r in _FUENTES[nombre] if Path(r).exists()), None)
+    ruta = next((r for r in rutas if Path(r).exists()), None)
     if not ruta:
         return de_reserva
     pdfmetrics.registerFont(TTFont(nombre, ruta))
     return nombre
 
 
-NORMAL = _fuente("Texto", "Helvetica")
-NEGRITA = _fuente("TextoNegrita", "Helvetica-Bold")
+NORMAL = _fuente("Texto", letras.PDF_NORMAL, "Helvetica")
+NEGRITA = _fuente("TextoNegrita", letras.PDF_NEGRITA, "Helvetica-Bold")
 
 
 def banda(c, y, alto):

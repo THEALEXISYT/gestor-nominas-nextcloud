@@ -10,7 +10,7 @@ from ..config import url_publica
 from . import appapi
 
 _INTERNAS = {"interno.heartbeat", "interno.init", "interno.enabled"}  # las llama Nextcloud, no una persona
-_ESTATICOS = {"static", "marca.static"}
+_ESTATICOS = {"static", "marca.static", "colores.css"}
 _REVISAR = 60  # cada cuántos segundos se vuelve a mirar que sigue en el grupo de gestión
 
 

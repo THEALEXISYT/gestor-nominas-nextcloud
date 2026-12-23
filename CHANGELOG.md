@@ -13,3 +13,7 @@ Added the step-by-step installation guide (`INSTALL.md`).
 The two READMEs are now the same, in Spanish and in English, and the technical details move to `TECHNICAL.md`.
 
 All the documentation is now in English and Spanish.
+
+Texts and looks (colors, logo, font, access sheet, message, report and menu) are now changed in `app/nominas/personalizar/`, explained in `CUSTOMIZE.md`. What you see does not change.
+
+Fixed: behind a proxy that lowercases header names (such as HAProxy), uploading from the panel said the page had expired.

@@ -5,6 +5,7 @@ from dataclasses import dataclass, field
 from datetime import datetime
 
 from ..impresos.informe_pdf import informe_pdf
+from ..personalizar import informe as textos
 from .carpetas import ACCESOS, INFORMES, REVISAR
 
 HECHO, YA_ESTABA, NUEVO, AVISO = "✓=+⚠"
@@ -37,39 +38,43 @@ class Informe:
 
     @property
     def resumen(self):
-        """[(cuántos, de qué)]"""
-        cifras = [(_hechas(self.nominas), "nóminas repartidas")]
-        if self.documentos:
-            cifras.append((_hechas(self.documentos), "documentos guardados"))
-        cifras.append((len(self.apartados), "para revisar a mano"))
-        if self.altas:
-            cifras.append((len(self.altas), "dados de alta solos"))
-        if self.fallidos:
-            cifras.append((len(self.fallidos), "con fallos"))
-        return cifras
+        """[(cuántos, de qué)], con los textos y en el orden de «personalizar/informe.py»."""
+        cifras = {
+            "nominas": _hechas(self.nominas),
+            "documentos": _hechas(self.documentos) if self.documentos else None,
+            "apartados": len(self.apartados),
+            "altas": len(self.altas) or None,
+            "fallidos": len(self.fallidos) or None,
+        }
+        return [(cifras[clave], texto) for clave, texto in textos.RESUMEN.items() if cifras[clave] is not None]
 
     @property
     def secciones(self):
-        """[(título, líneas)]"""
-        todas = [
-            ("Nóminas repartidas", self.nominas),
-            ("Otros documentos guardados (contratos, certificados…)", self.documentos),
-            (f"Dados de alta automáticamente (sus hojas están en «{ACCESOS}»)", self.altas),
-            (f"No subidas: están en «{REVISAR}»", self.apartados),
-            ("Con estos ha habido un fallo", [f"{AVISO}  {f}" for f in self.fallidos]),
-            *self.sin_nomina,
-        ]
-        return [(titulo, lineas) for titulo, lineas in todas if lineas]
+        """[(título, líneas)], en el orden de «personalizar/informe.py»."""
+        lineas = {
+            "nominas": self.nominas,
+            "documentos": self.documentos,
+            "altas": self.altas,
+            "apartados": self.apartados,
+            "fallidos": [f"{AVISO}  {f}" for f in self.fallidos],
+        }
+        todas = []
+        for clave, titulo in textos.APARTADOS.items():
+            if clave == "sin_nomina":
+                todas += self.sin_nomina
+            else:
+                todas.append((titulo.format(accesos=ACCESOS, revisar=REVISAR), lineas[clave]))
+        return [(titulo, suyas) for titulo, suyas in todas if suyas]
 
     def texto(self):
         cifras = "   ·   ".join(f"{n} {que}" for n, que in self.resumen)
-        partes = [f"REPARTO DE NÓMINAS — {self.cuando}\nArchivos: {self._nombres()}", cifras]
+        partes = [f"{textos.TITULO.upper()} — {self.cuando}\n{textos.ARCHIVOS.format(nombres=self._nombres())}", cifras]
         partes += ["\n".join((titulo.upper(), *lineas)) for titulo, lineas in self.secciones]
         return "\n\n".join(partes) + "\n"
 
     def _nombres(self):
         otros = len(self.archivos) - _NOMBRES
-        return ", ".join(self.archivos[:_NOMBRES]) + (f" y {otros} más" if otros > 0 else "")
+        return ", ".join(self.archivos[:_NOMBRES]) + (textos.Y_MAS.format(cuantos=otros) if otros > 0 else "")
 
     def guardar(self, g):
         """Si no se puede, el reparto ya está hecho: no se para por eso."""
