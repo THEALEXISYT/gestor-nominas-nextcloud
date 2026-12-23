@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48" role="img" aria-label="Panel">
+<title>Panel</title>
+<rect width="48" height="48" rx="20" fill="#111a33"/>
+<g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="11" width="28" height="26" rx="4"/><path d="M10 19h28M16 26h16M16 31h9"/></g>
+</svg>

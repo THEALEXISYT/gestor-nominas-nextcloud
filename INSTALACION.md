@@ -103,7 +103,7 @@ docker compose ps
 docker exec -u www-data nextcloud-app-1 php occ app_api:app:list
 ```
 
-Debe salir `nominas … [enabled]`. Entra en la nube con la persona que gestiona, abre **Gestión de nóminas** y prueba con datos inventados. Si algo no va, mira `docker compose logs panel` y [Operación](README.es.md#operación).
+Debe salir `nominas … [enabled]`. Entra en la nube con la persona que gestiona, abre **Gestión de nóminas** y prueba con datos inventados. Si algo no va, mira `docker compose logs panel` y [Operación](TECNICO.md#operación).
 
 Cómo se usa: [GUIA_GESTION.md](GUIA_GESTION.md).
 

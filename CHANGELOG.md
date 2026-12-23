@@ -7,3 +7,5 @@ Qué trae cada versión. Cada cambio nuevo entra por una pull request.
 primera versión pública y genérica: reparto de nóminas y documentos por DNI, NIE o pasaporte, alta de trabajadores, panel dentro de Nextcloud y una app para que cada uno solo vea lo suyo.
 
 Añadida la guía de instalación paso a paso (`INSTALACION.md`).
+
+Los dos README quedan iguales, en español y en inglés, y los detalles técnicos pasan a `TECNICO.md`.

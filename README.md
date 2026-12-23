@@ -13,30 +13,79 @@
 </p>
 
 <p align="center"><b>Drop the PDFs and each payslip lands in its owner's folder.</b><br>
-Everyone can view and download only their own documents, on mobile too.</p>
+Everyone views and downloads only their own documents, on mobile too.</p>
 
-> **Beta.** This is a generic, conceptual version and still incomplete: it is published so people can try it and help improve it. Every name, identity document and figure in it is made up; none is real. The interface and the code are in Spanish. Ideas or bugs? [Open a suggestion](https://github.com/THEALEXISYT/gestor-nominas-nextcloud/issues/new).
+> **Beta.** This is a generic, conceptual version and still incomplete: it is published so people can try it and help improve it. All the data in it is made up. The application is in Spanish. Bugs or ideas? [Open a suggestion](https://github.com/THEALEXISYT/gestor-nominas-nextcloud/issues/new).
+
+## Install
+
+You need Nextcloud 35 and Docker on the same machine.
+
+```sh
+git clone https://github.com/THEALEXISYT/gestor-nominas-nextcloud.git
+cd gestor-nominas-nextcloud
+```
+
+Prepare the cloud and fill in `.env` following the [step-by-step guide](INSTALACION.md) (in Spanish). Then:
+
+```sh
+docker compose up -d --build
+```
 
 ## What it does
 
 | Feature | In short |
 |:-:|---|
-| **Delivery by identity document** | Each page is assigned by DNI, NIE or passport number (Spanish ID documents), never by name. |
-| **Scans too** | OCR for scanned or photographed documents. Anything unclear is set aside for a person to review. |
-| **Accounts** | Workers are registered one by one, from a list, or from their first payslip, with a printable access sheet. |
-| **Management panel** | Runs inside Nextcloud, only for the management group, with live progress, history and dark mode. |
-| **Read only for workers** | A small Nextcloud app hides everything else: they see their folder and nothing more. |
+| <img src="assets/icono-documento.svg" width="40" alt=""><br>**Delivery by identity document** | Each page is assigned by DNI, NIE or passport number (Spanish IDs), never by name. |
+| <img src="assets/icono-escaner.svg" width="40" alt=""><br>**Scans too** | Reads scanned or photographed documents with OCR. |
+| <img src="assets/icono-altas.svg" width="40" alt=""><br>**Accounts and access sheets** | One by one, from a list or from the first payslip, with a sheet to hand over. |
+| <img src="assets/icono-panel.svg" width="40" alt=""><br>**Panel inside the cloud** | Within Nextcloud, for managers only: progress, history and dark mode. |
+| <img src="assets/icono-candado.svg" width="40" alt=""><br>**Read only** | Each person sees their folder and nothing else. No uploading, changing or deleting. |
+| <img src="assets/icono-informe.svg" width="40" alt=""><br>**Reports** | Every run writes down what it did and what still needs checking. |
 
-## Getting started
+<p align="center">
+  <img src="assets/en/reparto.svg" alt="Delivery: payslips and documents go to each person's folder and doubtful ones are set aside" width="100%">
+</p>
 
-It needs Nextcloud 35 and Docker on the same machine. Follow the [step-by-step installation guide](INSTALACION.md) (in Spanish).
+## Before and after
+
+|  | By hand | With the manager |
+|---|---|---|
+| Delivering | One message per person | Drop the PDFs and they are delivered |
+| Knowing whose it is | Checking page by page | It looks up the identity document |
+| Creating accounts | One at a time | From a list or from the first payslip |
+| Finding an old payslip | Asking for it again | Each person has it in their folder |
+| A page that doesn't add up | May end up in the wrong place | Set aside, with the reason |
+
+## Usage
+
+1. Add whoever manages payslips to the **Gestión de nóminas** group.
+2. Drop the PDFs into *Gestion de nominas › Subir nominas aqui* or into the panel.
+3. Check the report and whatever is left in *Revisar a mano*.
+4. Give each person their access sheet and delete it afterwards.
+
+## Frequently asked
+
+**What if two people have the same name?** It makes no difference: delivery goes by identity document.
+
+**Is it only for payslips?** No. Contracts, certificates or settlements go whole into the person's folder.
+
+**Does it send my data anywhere?** The program only talks to your Nextcloud, and OCR runs on your server.
+
+**Does it change anything in my cloud?** It runs in its own containers and installs a small app, `soloarchivos`, that limits worker accounts. It also protects its own folders and removes the contacts menu for everyone.
 
 ## More
 
-[User guide](GUIA_GESTION.md) · [Code](app/README.md) · [Tests](PRUEBAS.md) · [Changelog](CHANGELOG.md) (all in Spanish)
+[User guide](GUIA_GESTION.md) · [Technical details](TECNICO.md) · [Tests](PRUEBAS.md) · [Changelog](CHANGELOG.md) (all in Spanish)
+
+## What's new
+
+It is in **beta** and improves little by little.
+
+- **0.1 beta:** first public release.
 
 ## Author and license
 
-Created by [THEALEXISYT](https://github.com/THEALEXISYT). [Apache 2.0](LICENSE): you may use, change and share it, keeping the license and the [NOTICE](NOTICE) file, and stating what you changed. Original project: https://github.com/THEALEXISYT/gestor-nominas-nextcloud.
+Created by [THEALEXISYT](https://github.com/THEALEXISYT). [Apache 2.0](LICENSE) license: you may use, change and share it, but you must keep the license and the [NOTICE](NOTICE) file with the attribution, and state what you changed. The original project is https://github.com/THEALEXISYT/gestor-nominas-nextcloud.
 
 Personal, unofficial project, not affiliated with Nextcloud GmbH. Nextcloud is a trademark of Nextcloud GmbH.
