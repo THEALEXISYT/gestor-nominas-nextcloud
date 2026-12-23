@@ -6,6 +6,8 @@ Qué trae cada versión. Cada cambio nuevo entra por una pull request.
 
 ## 0.1 beta
 
+Arreglado: en **Trabajadores**, con la ventana a medio ancho (tableta o media pantalla), los botones de cada fila pasan a una segunda línea en vez de salirse por la derecha.
+
 Todas las listas tienen ya buscador con su botón, filtros y orden, y los resultados cambian al escribir o elegir, sin recargar la página. **Trabajadores** filtra por estado, tipo de documento y hoja de acceso, y ordena por nombre, fecha de alta o documento. **Registro** y el historial de *Repartir nóminas* filtran por acción, quién lo hizo y fechas. **Descargar en Excel** baja justo lo filtrado. Los nombres y documentos buscados nunca quedan en la dirección de la página.
 
 primera versión pública y genérica: reparto de nóminas y documentos por DNI, NIE o pasaporte, alta de trabajadores, panel dentro de Nextcloud y una app para que cada uno solo vea lo suyo.

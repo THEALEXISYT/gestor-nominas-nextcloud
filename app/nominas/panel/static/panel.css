@@ -86,8 +86,9 @@ th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line
 th { font-size: 13px; color: var(--gris); }
 tr.de-baja { opacity: .55; }
 progress { display: block; width: 100%; height: 8px; margin-top: 8px; accent-color: var(--realce); }
-.botones { text-align: right; white-space: nowrap; }
+.botones { text-align: right; }
 .botones form { display: inline; }
+.botones .boton, .botones button { margin-block: 2px; }
 
 @media (max-width: 800px) {
   .fila.alta, .fila.editar, .fila.mes { grid-template-columns: 1fr; }
@@ -98,5 +99,5 @@ progress { display: block; width: 100%; height: 8px; margin-top: 8px; accent-col
   tr, td { display: block; }
   td { border: 0; padding: 4px 0; }
   tr { border-bottom: 1px solid var(--linea); padding: 10px 0; }
-  .botones { text-align: left; white-space: normal; line-height: 2.6; }
+  .botones { text-align: left; line-height: 2.6; }
 }

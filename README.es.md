@@ -39,7 +39,7 @@ docker compose up -d --build
 | <img src="assets/icono-documento.svg" width="40" alt=""><br>**Reparto por documento** | Cada página se asigna por DNI, NIE o pasaporte, nunca por el nombre. |
 | <img src="assets/icono-escaner.svg" width="40" alt=""><br>**También escaneados** | Lee con OCR lo escaneado o fotografiado. |
 | <img src="assets/icono-altas.svg" width="40" alt=""><br>**Altas y hojas de acceso** | De una en una, desde una lista o con la primera nómina, con su hoja para entregar. |
-| <img src="assets/icono-panel.svg" width="40" alt=""><br>**Panel en la nube** | Dentro de Nextcloud, solo para quien gestiona: progreso, historial y modo oscuro. |
+| <img src="assets/icono-panel.svg" width="40" alt=""><br>**Panel en la nube** | Dentro de Nextcloud, solo para quien gestiona: progreso, historial, búsqueda y filtros, y modo oscuro. |
 | <img src="assets/icono-candado.svg" width="40" alt=""><br>**Solo lectura** | Cada persona ve su carpeta y nada más. No puede subir, cambiar ni borrar. |
 | <img src="assets/icono-informe.svg" width="40" alt=""><br>**Informes** | Cada reparto deja escrito qué ha hecho y qué falta por revisar. |
 
