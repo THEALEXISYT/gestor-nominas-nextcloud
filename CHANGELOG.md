@@ -21,3 +21,5 @@ Fixed: behind a proxy that lowercases header names (such as HAProxy), uploading 
 There is now a loading bar while files upload, and the waiting screen shows progress and what is being saved (accounts and files). The full report comes folded.
 
 The history now records everything done in the app and who did it: files and lists uploaded, passwords changed, access sheets viewed, names and documents corrected, deactivations, reactivations and deletions. The full record can be downloaded for a spreadsheet (up to 5 MB). A deletion is noted without any data about the person.
+
+The menu has a **Registro** (log) button that opens the full history. It is still at the bottom of *Repartir nóminas* too.

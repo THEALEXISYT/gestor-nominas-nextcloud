@@ -1,4 +1,4 @@
-"""Subir nóminas y documentos desde el panel y ver cómo se han repartido."""
+"""Subir nóminas y documentos desde el panel, ver cómo se han repartido y el registro de lo hecho."""
 
 import re
 import shutil
@@ -32,6 +32,11 @@ _EN_PANTALLA = 500  # anotaciones del historial
 @bp.get("/nominas")
 def formulario(msg=None):
     return render_template("nominas.html", msg=msg, **_actividad())
+
+
+@bp.get("/registro")
+def pagina_registro():
+    return render_template("registro.html", **_actividad())
 
 
 @bp.get("/nominas/actividad")

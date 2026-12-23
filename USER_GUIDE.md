@@ -65,7 +65,7 @@ or sideways). The only thing is that, if it belongs to someone without an accoun
 *Revisar a mano* for you to look at.
 
 ## Seeing what is being done
-At the bottom of **Repartir nóminas** is the **Historial** (History):
+The **Registro** (log) button in the menu opens the **Historial** (History), also found at the bottom of **Repartir nóminas**:
 
 - While payslips are being uploaded, a **counter** says how many users have been created and how many payslips have been saved.
   It updates on its own, also for those who did not upload them (it can take about 15 seconds to appear).

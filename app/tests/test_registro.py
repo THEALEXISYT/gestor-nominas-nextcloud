@@ -45,3 +45,12 @@ def test_el_registro_se_descarga_sin_formulas(gestora):
     respuesta = gestora.ver("/nominas/registro.csv")
 
     assert respuesta.mimetype == "text/csv" and "'=1+1" in respuesta.text
+
+
+def test_el_registro_tiene_su_entrada_en_el_menu(gestora):
+    actividad.anotar(actividad.SUBIDA, detalle="2 de 2")
+
+    pagina = gestora.ver("/registro").text
+
+    assert 'href="/index.php/apps/app_api/proxy/nominas/registro" class="activo"' in pagina
+    assert "Archivos subidos desde el panel" in pagina and "Descargar el registro completo" in pagina

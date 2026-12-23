@@ -31,13 +31,5 @@
     </div>
   </form>
 </div>
-<div class="tarjeta">
-  <div class="titular centrado">
-    <h2>Historial</h2>
-    <input id="buscar" class="derecha" placeholder="Buscar por nombre, documento o acción…" aria-label="Buscar">
-  </div>
-  <p class="nota">Todo lo que se hace en la app: qué, a quién, cuándo y quién lo ha hecho. Lo más reciente, arriba.
-    <a href="{{ url_for('nominas.registro') }}" target="_blank">Descargar el registro completo (Excel)</a></p>
-  <div data-actividad="{{ url_for('nominas.al_dia') }}">{% include '_actividad.html' %}</div>
-</div>
+{% include '_historial.html' %}
 {% endblock %}

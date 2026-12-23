@@ -8,4 +8,5 @@
 MENU = (
     ("Trabajadores", "/", "trabajadores"),
     ("Repartir nóminas", "/nominas", "nominas"),
+    ("Registro", "/registro", "registro"),
 )

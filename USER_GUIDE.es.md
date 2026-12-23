@@ -65,7 +65,7 @@ o de lado). Solo que, si es de alguien que no está dado de alta, no se le da de
 *Revisar a mano* para que lo mires tú.
 
 ## Ver lo que se está haciendo
-Abajo en **Repartir nóminas** está el **Historial**:
+El botón **Registro** del menú abre el **Historial** (también está abajo en **Repartir nóminas**):
 
 - Mientras se suben nóminas, un **contador** dice cuántos usuarios se han creado y cuántas nóminas van guardadas.
   Se actualiza solo, también para quien no las ha subido (puede tardar unos 15 segundos en aparecer).
