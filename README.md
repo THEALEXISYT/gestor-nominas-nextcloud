@@ -15,7 +15,7 @@
 <p align="center"><b>Drop the PDFs and each payslip lands in its owner's folder.</b><br>
 Everyone views and downloads only their own documents, on mobile too.</p>
 
-> **Beta.** This is a generic, conceptual version and still incomplete: it is published so people can try it and help improve it. All the data in it is made up. The application is in Spanish. Bugs or ideas? [Open a suggestion](https://github.com/THEALEXISYT/gestor-nominas-nextcloud/issues/new).
+> **Beta.** This is a generic, conceptual version and still incomplete: it is published so people can try it and help improve it. All the data in it is made up. The application is in Spanish. Bugs or ideas? [Open a suggestion](https://github.com/THEALEXISYT/gestor-nominas-nextcloud/issues/new?template=suggestion.md).
 
 ## Install
 
@@ -26,7 +26,7 @@ git clone https://github.com/THEALEXISYT/gestor-nominas-nextcloud.git
 cd gestor-nominas-nextcloud
 ```
 
-Prepare the cloud and fill in `.env` following the [step-by-step guide](INSTALACION.md) (in Spanish). Then:
+Prepare the cloud and fill in `.env` following the [step-by-step guide](INSTALL.md). Then:
 
 ```sh
 docker compose up -d --build
@@ -59,9 +59,9 @@ docker compose up -d --build
 
 ## Usage
 
-1. Add whoever manages payslips to the **Gestión de nóminas** group.
-2. Drop the PDFs into *Gestion de nominas › Subir nominas aqui* or into the panel.
-3. Check the report and whatever is left in *Revisar a mano*.
+1. Add whoever manages payslips to the **Gestión de nóminas** (Payroll management) group.
+2. Drop the PDFs into *Gestion de nominas › Subir nominas aqui* (Payroll management › Upload payslips here) or into the panel.
+3. Check the report and whatever is left in *Revisar a mano* (Check by hand).
 4. Give each person their access sheet and delete it afterwards.
 
 ## Frequently asked
@@ -76,7 +76,7 @@ docker compose up -d --build
 
 ## More
 
-[User guide](GUIA_GESTION.md) · [Technical details](TECNICO.md) · [Tests](PRUEBAS.md) · [Changelog](CHANGELOG.md) (all in Spanish)
+[User guide](USER_GUIDE.md) · [Technical details](TECHNICAL.md) · [Tests](TESTING.md) · [Changelog](CHANGELOG.md)
 
 ## What's new
 

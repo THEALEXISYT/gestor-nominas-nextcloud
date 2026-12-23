@@ -1,3 +1,5 @@
+<p align="right"><a href="INSTALL.md">English</a> · <b>Español</b></p>
+
 # Instalación paso a paso
 
 ## Qué hace falta
@@ -103,9 +105,9 @@ docker compose ps
 docker exec -u www-data nextcloud-app-1 php occ app_api:app:list
 ```
 
-Debe salir `nominas … [enabled]`. Entra en la nube con la persona que gestiona, abre **Gestión de nóminas** y prueba con datos inventados. Si algo no va, mira `docker compose logs panel` y [Operación](TECNICO.md#operación).
+Debe salir `nominas … [enabled]`. Entra en la nube con la persona que gestiona, abre **Gestión de nóminas** y prueba con datos inventados. Si algo no va, mira `docker compose logs panel` y [Operación](TECHNICAL.es.md#operación).
 
-Cómo se usa: [GUIA_GESTION.md](GUIA_GESTION.md).
+Cómo se usa: [USER_GUIDE.es.md](USER_GUIDE.es.md).
 
 ## Opcional: dejar la nube solo para archivos
 

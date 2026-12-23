@@ -1,10 +1,12 @@
+<p align="right"><a href="TECHNICAL.md">English</a> · <b>Español</b></p>
+
 # Detalles técnicos
 
 [Volver al inicio](README.es.md)
 
 ## Qué es
 
-Extensión de Nextcloud que va en su propio stack de Docker: reparte las nóminas y los demás documentos de cada trabajador (contratos, certificados de empresa, finiquitos…) en su carpeta de la nube, y les da de alta con usuario y contraseña. La definición del stack vive en [`docker-compose.yml`](docker-compose.yml), el código en [`app/`](app/) y los cambios, en el [`CHANGELOG.md`](CHANGELOG.md).
+Extensión de Nextcloud que va en su propio stack de Docker: reparte las nóminas y los demás documentos de cada trabajador (contratos, certificados de empresa, finiquitos…) en su carpeta de la nube, y les da de alta con usuario y contraseña. La definición del stack vive en [`docker-compose.yml`](docker-compose.yml), el código en [`app/`](app/) y los cambios, en el [`CHANGELOG.es.md`](CHANGELOG.es.md).
 
 Este repositorio contiene código y configuración. **No se deben guardar aquí contraseñas, tokens, nóminas ni datos de trabajadores.**
 
@@ -24,7 +26,7 @@ Este repositorio contiene código y configuración. **No se deben guardar aquí 
 - **Historial.** El panel enseña lo que se está haciendo y lo ya hecho, con la carpeta de cada cosa. Se guarda en `historial.jsonl` (volumen `datos`, máximo 2 MB, sin contraseñas); borrar a un trabajador borra también sus líneas.
 - **Bajas.** Dar de baja bloquea la cuenta y cierra sus sesiones (con `occ`, ver Seguridad).
 
-Guía para quien lo usa: [`GUIA_GESTION.md`](GUIA_GESTION.md). Cómo está hecho el código: [`app/README.md`](app/README.md).
+Guía para quien lo usa: [`USER_GUIDE.es.md`](USER_GUIDE.es.md). Cómo está hecho el código: [`app/README.es.md`](app/README.es.md).
 
 ## Arquitectura
 
@@ -73,7 +75,7 @@ Las variables van en un archivo `.env` junto a `docker-compose.yml`, que no se s
 
 ## Instalación
 
-Guía paso a paso: [**INSTALACION.md**](INSTALACION.md).
+Guía paso a paso: [**INSTALL.es.md**](INSTALL.es.md).
 
 La app AppAPI (*app_api*) viene con Nextcloud; el panel crea solo su daemon y su app al arrancar. Para quitarla: `php occ app_api:app:unregister nominas` y `php occ app_api:daemon:unregister nominas`. Las carpetas (*Gestion de nominas*, *Trabajadores*) las crea el propio reparto la primera vez.
 
@@ -94,7 +96,7 @@ php occ config:app:set dav system_addressbook_exposed --value=no             # s
 
 El usuario de cada trabajador es su DNI: sin esos dos últimos ajustes, cualquier cuenta que no sea solo de trabajador podría ver nombres y DNI de la plantilla. Al compartir no salen sugerencias: hay que escribir el nombre de usuario o el nombre completo exacto.
 
-`soloarchivos/` es una app mínima de Nextcloud que solo limita a quien está **únicamente** en el grupo `trabajadores`; con cualquier grupo más es una cuenta normal (salvo compartir, desactivado por el ajuste de arriba) y sus nóminas siguen en solo lectura porque así se comparte la carpeta. El DNI de cualquier trabajador sigue oculto a los limitados y a quien no ha entrado:
+`soloarchivos/` es una app mínima de Nextcloud que solo limita a quien está **únicamente** en el grupo `trabajadores`; con cualquier grupo más es una cuenta normal (salvo compartir, desactivado en el [paso 2 de la instalación](INSTALL.es.md)) y sus nóminas siguen en solo lectura porque así se comparte la carpeta. El DNI de cualquier trabajador sigue oculto a los limitados y a quien no ha entrado:
 
 - `FiltroDeApps`: no tienen ninguna otra app, aunque se instale más adelante.
 - `SoloLectura` y `SoloSuCarpeta`: leen su carpeta y nada más. Ni suben, ni cambian, ni comparten, ni buscan a nadie.
@@ -106,9 +108,9 @@ El usuario de cada trabajador es su DNI: sin esos dos últimos ajustes, cualquie
 
 Y dos cosas para todos: `CarpetasFijas` no deja borrar, mover ni renombrar a mano las carpetas que usa el programa, y `PantallaSencilla` quita el menú de contactos.
 
-Cómo se instala y actualiza: [INSTALACION.md](INSTALACION.md#3-instalar-la-app-soloarchivos).
+Cómo se instala y actualiza: [INSTALL.es.md](INSTALL.es.md#3-instalar-la-app-soloarchivos).
 
-Lo que se ha probado, y lo que no: [PRUEBAS.md](PRUEBAS.md).
+Lo que se ha probado, y lo que no: [TESTING.es.md](TESTING.es.md).
 
 ## Actualizar
 
@@ -124,7 +126,7 @@ docker compose up -d --build
 
 - **Logs:** contenedores `nominas-panel-1`, `nominas-reparto-1` y `nominas-ordenes-1`.
 - **«429 Reached maximum delay»:** tras varias contraseñas mal, Nextcloud frena al contenedor. Corregir la variable y luego `php occ security:bruteforce:reset <IP del contenedor>`.
-- **Pruebas automáticas:** ver [`app/README.md`](app/README.md). No necesitan Nextcloud ni datos reales.
+- **Pruebas automáticas:** ver [`app/README.es.md`](app/README.es.md). No necesitan Nextcloud ni datos reales.
 - **El panel no abre dentro de la nube:** `php occ app_api:app:list` debe mostrar `nominas … [enabled]`; si no, ver el log de `nominas-panel-1` (línea «AppAPI: …»).
 - **Quitarlo todo:** borrar el stack y quitar la app y el daemon `nominas` de AppAPI (ver arriba). Las nóminas siguen en la nube (cuenta `gestion-nominas`).
 

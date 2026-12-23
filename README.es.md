@@ -15,7 +15,7 @@
 <p align="center"><b>Sueltas los PDF y cada nómina acaba en la carpeta de su dueño.</b><br>
 Cada persona ve y descarga solo lo suyo, también desde el móvil.</p>
 
-> **Beta.** Es una versión genérica y conceptual, todavía incompleta: se publica para que se pueda probar y mejorar. Todos los datos que aparecen son inventados. La aplicación está en español. ¿Fallos o ideas? [Déjame una sugerencia](https://github.com/THEALEXISYT/gestor-nominas-nextcloud/issues/new).
+> **Beta.** Es una versión genérica y conceptual, todavía incompleta: se publica para que se pueda probar y mejorar. Todos los datos que aparecen son inventados. La aplicación está en español. ¿Fallos o ideas? [Déjame una sugerencia](https://github.com/THEALEXISYT/gestor-nominas-nextcloud/issues/new?template=sugerencia.md).
 
 ## Instalación
 
@@ -26,7 +26,7 @@ git clone https://github.com/THEALEXISYT/gestor-nominas-nextcloud.git
 cd gestor-nominas-nextcloud
 ```
 
-Prepara la nube y rellena el `.env` siguiendo la [guía paso a paso](INSTALACION.md). Después:
+Prepara la nube y rellena el `.env` siguiendo la [guía paso a paso](INSTALL.es.md). Después:
 
 ```sh
 docker compose up -d --build
@@ -76,7 +76,7 @@ docker compose up -d --build
 
 ## Más
 
-[Guía de uso](GUIA_GESTION.md) · [Detalles técnicos](TECNICO.md) · [Pruebas](PRUEBAS.md) · [Historial](CHANGELOG.md)
+[Guía de uso](USER_GUIDE.es.md) · [Detalles técnicos](TECHNICAL.es.md) · [Pruebas](TESTING.es.md) · [Historial](CHANGELOG.es.md)
 
 ## Novedades
 

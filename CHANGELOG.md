@@ -1,11 +1,15 @@
-# Historial de cambios
+<p align="right"><b>English</b> · <a href="CHANGELOG.es.md">Español</a></p>
 
-Qué trae cada versión. Cada cambio nuevo entra por una pull request.
+# Changelog
+
+What each version brings. Every new change comes in through a pull request.
 
 ## 0.1 beta
 
-primera versión pública y genérica: reparto de nóminas y documentos por DNI, NIE o pasaporte, alta de trabajadores, panel dentro de Nextcloud y una app para que cada uno solo vea lo suyo.
+first public, generic version: delivery of payslips and documents by DNI, NIE or passport, worker account creation, a panel inside Nextcloud and an app so that everyone sees only their own.
 
-Añadida la guía de instalación paso a paso (`INSTALACION.md`).
+Added the step-by-step installation guide (`INSTALL.md`).
 
-Los dos README quedan iguales, en español y en inglés, y los detalles técnicos pasan a `TECNICO.md`.
+The two READMEs are now the same, in Spanish and in English, and the technical details move to `TECHNICAL.md`.
+
+All the documentation is now in English and Spanish.

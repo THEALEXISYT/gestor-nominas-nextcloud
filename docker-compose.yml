@@ -1,4 +1,4 @@
-# Nóminas · reparto de nóminas y documentos de los trabajadores en Nextcloud. Ver TECNICO.md.
+# Nóminas · reparto de nóminas y documentos de los trabajadores en Nextcloud. Ver TECHNICAL.es.md.
 #
 #   panel     Web de gestión (alta de trabajadores, hojas de acceso, subir nóminas). Es una app de Nextcloud
 #             (AppAPI): se abre DENTRO de la nube, en https://tu-nube/index.php/apps/app_api/proxy/nominas/,

@@ -1,3 +1,5 @@
+<p align="right"><a href="TESTING.md">English</a> · <b>Español</b></p>
+
 # Pruebas
 
 Hechas en una nube de laboratorio con datos inventados (Nextcloud 35.0.4).

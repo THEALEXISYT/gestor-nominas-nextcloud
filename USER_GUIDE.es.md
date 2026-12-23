@@ -1,3 +1,5 @@
+<p align="right"><a href="USER_GUIDE.md">English</a> · <b>Español</b></p>
+
 # Nóminas en la nube: guía de uso
 
 ## Cómo entras
