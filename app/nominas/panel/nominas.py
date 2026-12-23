@@ -1,4 +1,4 @@
-"""Subir nóminas y documentos desde el panel, ver cómo se han repartido y el registro de lo hecho."""
+"""Subir nóminas y documentos desde el panel y ver cómo se han repartido."""
 
 import re
 import shutil
@@ -8,7 +8,7 @@ from collections import Counter
 from datetime import date
 from pathlib import Path
 
-from flask import Blueprint, Response, abort, redirect, render_template, request, url_for
+from flask import Blueprint, abort, redirect, render_template, request, url_for
 
 from ..avance import en_marcha
 from ..nube import ErrorNextcloud
@@ -20,8 +20,9 @@ from ..reparto.repartir import repartir
 from ..reparto.turno import turno
 from . import tareas
 from .caducos import Caducos
-from .comunes import enlace_carpeta, gestion, usuario
-from .registro_csv import a_csv
+from .comunes import gestion, usuario
+from .consulta import Consulta
+from .registro import filas, opciones
 
 bp = Blueprint("nominas", __name__)
 
@@ -34,38 +35,26 @@ def formulario(msg=None):
     return render_template("nominas.html", msg=msg, **_actividad())
 
 
-@bp.get("/registro")
-def pagina_registro():
-    return render_template("registro.html", **_actividad())
-
-
-@bp.get("/nominas/actividad")
+@bp.route("/nominas/actividad", methods=["GET", "POST"])
 def al_dia():
-    """Lo que se está haciendo y el historial, para refrescarlos sin recargar la página."""
+    """Lo que se está haciendo y el historial, para refrescarlos sin recargar la página. Con POST, filtrado."""
     return render_template("_actividad.html", **_actividad())
 
 
 def _actividad():
     todas, hoy = actividad.ultimas(), date.today().isoformat()
     de_hoy = Counter(a["que"] for a in todas if a["fecha"].startswith(hoy))
+    consulta = Consulta.de(request.form)
     return {
         "marchas": en_marcha(),
         "usuarios_hoy": de_hoy[actividad.ALTA],
         "nominas_hoy": de_hoy[actividad.NOMINA],
         "documentos_hoy": de_hoy[actividad.DOCUMENTO],
-        "historial": _filas(todas[:_EN_PANTALLA]),
+        "historial": filas(consulta.aplicar(todas)[:_EN_PANTALLA]),
+        "hay_historial": bool(todas),
+        "consulta": consulta,
+        **opciones(todas),
     }
-
-
-def _filas(anotaciones):
-    return [
-        {
-            **a,
-            "titulo": actividad.TITULOS.get(a["que"], a["que"]),
-            "enlace": enlace_carpeta(a["carpeta"]) if a["carpeta"] else "",
-        }
-        for a in anotaciones
-    ]
 
 
 @bp.post("/nominas")
@@ -127,13 +116,6 @@ def _subir(g, carpeta, archivos):
     return no_subidos
 
 
-@bp.get("/nominas/registro.csv")
-def registro():
-    """Todo lo anotado, no solo lo que cabe en pantalla."""
-    cabeceras = {"Content-Disposition": 'attachment; filename="registro_nominas.csv"'}
-    return Response(a_csv(actividad.ultimas()), mimetype="text/csv", headers=cabeceras)
-
-
 @bp.get("/nominas/<token>")
 def resultado(token):
     informe = _informes.buscar(token, usuario()) or abort(404)
@@ -146,7 +128,7 @@ def trabajo(token):
     tarea = tareas.buscar(token, usuario()) or abort(404)
     if not tarea.terminada:
         registro = [a for a in actividad.ultimas(50) if a["fecha"] >= tarea.desde]
-        return render_template("espera.html", titulo=tarea.titulo, avance=tarea.avance, historial=_filas(registro))
+        return render_template("espera.html", titulo=tarea.titulo, avance=tarea.avance, historial=filas(registro))
     if tarea.error:
         texto = f"No se ha podido terminar: {tarea.error}. Lo que ya estaba subido se reintenta solo."
         return render_template("error.html", texto=texto)

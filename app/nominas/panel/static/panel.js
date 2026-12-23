@@ -1,7 +1,6 @@
 const LETRAS = "TRWAGMYFPDXBNJZSQVHLCKE";
 const MAXIMO_ARCHIVOS = 20;
 const MAXIMO_MB = 200;
-const compacto = (texto) => texto.toLowerCase().replace(/[\s.\-]/g, "");
 
 // Avisar al escribir un documento con la letra mal. Quien decide es el servidor; esto solo ayuda.
 function revisarDocumento(texto) {
@@ -28,31 +27,45 @@ for (const campo of document.querySelectorAll("[data-documento]")) {
   });
 }
 
-const buscador = document.getElementById("buscar");
-function filtrar() {
-  const busco = compacto(buscador?.value ?? "");
-  for (const fila of document.querySelectorAll("[data-buscar]")) {
-    fila.hidden = !compacto(fila.dataset.buscar).includes(busco);
+// Vuelve a pedir una lista, con los filtros puestos, y la cambia sin recargar la página
+const filtro = document.querySelector("form[data-filtro]");
+const lista = document.querySelector("[data-lista]");
+let pedidos = 0;
+async function ponerAlDia(zona, url) {
+  const pedido = ++pedidos;
+  const envio = filtro ? { method: "POST", body: new URLSearchParams(new FormData(filtro)) } : {};
+  try {
+    const respuesta = await fetch(url, { credentials: "same-origin", ...envio });
+    if (!respuesta.ok || respuesta.redirected) return;
+    const pagina = new DOMParser().parseFromString(await respuesta.text(), "text/html");
+    if (pedido === pedidos) zona.innerHTML = (pagina.querySelector("[data-lista]") ?? pagina.body).innerHTML;
+  } catch {
+    // se vuelve a pedir con el siguiente cambio
   }
 }
-buscador?.addEventListener("input", filtrar);
+
+if (filtro) {
+  const buscar = () => ponerAlDia(lista, lista.dataset.actividad ?? filtro.action);
+  let pausa;
+  filtro.addEventListener("input", () => {
+    clearTimeout(pausa);
+    pausa = setTimeout(buscar, 400);
+  });
+  // El historial que se refresca solo no tiene página propia: «Buscar» lo cambia aquí mismo
+  filtro.addEventListener("submit", (e) => {
+    if (lista.dataset.actividad && !e.submitter?.hasAttribute("formaction")) {
+      e.preventDefault();
+      buscar();
+    }
+  });
+}
 
 // El contador y el historial se ponen al día solos: seguido mientras hay algo en marcha
 const actividad = document.querySelector("[data-actividad]");
 if (actividad) {
   const otraVez = () => setTimeout(poner, actividad.querySelector("[data-en-marcha]") ? 3000 : 15000);
   const poner = async () => {
-    if (!document.hidden) {
-      try {
-        const respuesta = await fetch(actividad.dataset.actividad, { credentials: "same-origin" });
-        if (respuesta.ok && !respuesta.redirected) {
-          actividad.innerHTML = await respuesta.text();
-          filtrar();
-        }
-      } catch {
-        // se vuelve a preguntar
-      }
-    }
+    if (!document.hidden) await ponerAlDia(actividad, actividad.dataset.actividad);
     otraVez();
   };
   otraVez();
@@ -105,7 +118,8 @@ if (espera) {
 
 document.addEventListener("submit", (e) => {
   const formulario = e.target;
-  const { confirmar, enviando, unoAUno } = formulario.dataset;
+  const { confirmar, enviando, unoAUno, sinBloqueo } = formulario.dataset;
+  if (sinBloqueo !== undefined) return; // solo busca: repetirlo no hace nada, y bloquear el botón perdería su valor
   if (confirmar && !confirm(confirmar)) {
     e.preventDefault();
     return;

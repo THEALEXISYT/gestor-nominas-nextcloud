@@ -6,6 +6,8 @@ What each version brings. Every new change comes in through a pull request.
 
 ## 0.1 beta
 
+Every list now has a search box with its button, filters and sorting, and results change as you type or choose, without reloading the page. **Trabajadores** filters by status, document type and access sheet, and sorts by name, sign-up date or document. **Registro** and the history under *Repartir nóminas* filter by action, who did it and dates. **Descargar en Excel** downloads exactly what is filtered. Names and documents searched are never put in the page address.
+
 first public, generic version: delivery of payslips and documents by DNI, NIE or passport, worker account creation, a panel inside Nextcloud and an app so that everyone sees only their own.
 
 Added the step-by-step installation guide (`INSTALL.md`).

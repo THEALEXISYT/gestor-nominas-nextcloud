@@ -36,3 +36,17 @@
 <textarea id="mensaje" rows="14" readonly>{{ mensaje }}</textarea>
 <div id="copiado" class="ayuda ok"></div>
 {% endmacro %}
+
+{% macro buscador(texto, ayuda) %}
+<div class="fila buscar">
+  <input type="search" name="texto" value="{{ texto }}" placeholder="{{ ayuda }}" aria-label="Buscar">
+  <button>Buscar</button>
+</div>
+{% endmacro %}
+
+{% macro selector(nombre, etiqueta, opciones, elegido, todos='') %}
+<div><label for="{{ nombre }}">{{ etiqueta }}</label><select name="{{ nombre }}" id="{{ nombre }}">
+  {% if todos %}<option value="">{{ todos }}</option>{% endif %}
+  {% for valor, texto in opciones.items() %}<option value="{{ valor }}"{% if valor == elegido %} selected{% endif %}>{{ texto }}</option>{% endfor %}
+</select></div>
+{% endmacro %}

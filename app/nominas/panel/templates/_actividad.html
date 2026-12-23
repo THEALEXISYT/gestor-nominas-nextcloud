@@ -12,6 +12,8 @@
 <p><strong>Hoy:</strong> {{ usuarios_hoy }} usuarios creados · {{ nominas_hoy }} nóminas guardadas · {{ documentos_hoy }} documentos guardados</p>
 {% if historial %}
   {% include '_registro.html' %}
+{% elif hay_historial %}
+<p class="nota">No hay nada que cumpla la búsqueda.</p>
 {% else %}
 <p class="nota">Todavía no hay nada. Aparecerá aquí en cuanto se cree un usuario o se guarde un archivo.</p>
 {% endif %}

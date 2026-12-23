@@ -1,5 +1,33 @@
 {% extends 'base.html' %}
 {% set seccion = 'registro' %}
+{% import '_piezas.html' as p with context %}
 {% block contenido %}
-{% include '_historial.html' %}
+<div class="tarjeta">
+  <h1>Registro</h1>
+  <p class="nota">Todo lo que se hace en la app: qué, a quién, cuándo y quién lo ha hecho.</p>
+  <form method="post" action="{{ url_for('registro.pagina') }}" data-sin-bloqueo data-filtro>
+    {{ p.csrf() }}
+    {% include '_filtros_registro.html' %}
+    <div class="acciones">
+      {% for valor, texto in periodos.items() %}<button class="sec peq" name="periodo" value="{{ valor }}">{{ texto }}</button>{% endfor %}
+      <a class="boton sec peq" href="{{ url_for('registro.pagina') }}">Quitar filtros</a>
+      <button class="peq derecha" formaction="{{ url_for('registro.excel') }}" formtarget="_blank">Descargar en Excel</button>
+    </div>
+    <div data-lista>
+    <p><strong>{{ total }}</strong> {{ 'anotación' if total == 1 else 'anotaciones' }}</p>
+    {% if historial %}
+      {% include '_registro.html' %}
+    {% else %}
+      <p class="nota">No hay nada que cumpla la búsqueda.</p>
+    {% endif %}
+    {% if paginas > 1 %}
+    <div class="acciones">
+      <button class="sec peq" name="pagina" value="{{ numero - 1 }}"{% if numero == 1 %} disabled{% endif %}>← Anterior</button>
+      <span>Página {{ numero }} de {{ paginas }}</span>
+      <button class="sec peq" name="pagina" value="{{ numero + 1 }}"{% if numero == paginas %} disabled{% endif %}>Siguiente →</button>
+    </div>
+    {% endif %}
+    </div>
+  </form>
+</div>
 {% endblock %}

@@ -59,6 +59,11 @@ In the lab (SQLite database) some simultaneous accesses got «database busy» an
 | Two months of a made-up staff and their contracts, watching the counter | Advances live; all users and payslips in the history |
 | In the browser, list of 300 people | The counter advances on its own, the search box filters, no console errors |
 | Worker requesting the history | Rejected |
+| Searching «nunez» or a document typed with dots | Finds Núñez and the document |
+| Filtering by action, author and dates and downloading the spreadsheet | Only the filtered rows come out |
+| Workers: search, filter by status, type and sheet, sort by name, sign-up date and document | Only what matches, the same in the spreadsheet |
+| Filtering the history while it refreshes on its own | The chosen filters stay |
+| Worker requesting the list of workers or its spreadsheet | Rejected |
 | New password, name change, deactivation, reactivation, sheet viewed and deletion from the panel | Recorded with who did it; the deletion without the person's data |
 
 ## To keep an eye on

@@ -73,10 +73,18 @@ El botón **Registro** del menú abre el **Historial** (también está abajo en 
   hojas de acceso vistas o descargadas, correcciones, bajas y borrados.
 - Cada línea dice qué se ha hecho, de quién, cuándo y **quién lo ha hecho** (*Automático* si fue el reparto solo).
   **Abrir carpeta** te lleva a sus archivos.
-- El buscador filtra por nombre, documento, acción o quién lo hizo.
-- **Descargar el registro completo (Excel)** te lo da entero.
+- **Buscar** por nombre, documento, acción o carpeta (botón **Buscar**). No importan las mayúsculas, las tildes ni los puntos.
+- **Filtrar** por acción, por quién lo hizo y entre dos fechas, y **ordenar** por las más recientes, las más antiguas o por nombre. En **Registro** están además los atajos *Hoy*, *Últimos 7 días* y *Este mes*.
+- **Descargar en Excel** te da justo lo filtrado; **Quitar filtros** lo deja como al principio.
 - Si borras a alguien, sus líneas se van y queda solo que se borró a un trabajador, sin decir a quién.
 - Lo que un trabajador haga por su cuenta en la nube (entrar, cambiarse la clave) no lo ve la app.
+
+## Buscar a un trabajador
+En **Trabajadores** escribe un nombre o un documento, o elige:
+
+- **Estado** (activos o de baja), **Tipo** de documento y **Hoja de acceso** (*Pendiente* es quien la tiene aún sin usar).
+- **Orden** por nombre, por fecha de alta o por documento. Quien se dio de alta antes de que existiera el historial sale con una raya y cuenta como el más antiguo.
+- **Descargar en Excel** baja la lista tal como la ves filtrada.
 
 ## Contratos, certificados y cualquier otro documento
 En la misma carpeta *Subir nominas aqui* (o en el panel, en **Repartir nóminas**) puedes soltar

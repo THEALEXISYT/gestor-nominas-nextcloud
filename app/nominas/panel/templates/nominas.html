@@ -31,5 +31,18 @@
     </div>
   </form>
 </div>
-{% include '_historial.html' %}
+<div class="tarjeta">
+  <h2>Historial</h2>
+  <p class="nota">Todo lo que se hace en la app: qué, a quién, cuándo y quién lo ha hecho.
+    <a href="{{ url_for('registro.pagina') }}">Ver el registro completo</a></p>
+  <form method="post" action="{{ url_for('nominas.al_dia') }}" data-sin-bloqueo data-filtro>
+    {{ p.csrf() }}
+    {% include '_filtros_registro.html' %}
+    <div class="acciones">
+      <a class="boton sec peq" href="{{ url_for('nominas.formulario') }}">Quitar filtros</a>
+      <button class="peq derecha" formaction="{{ url_for('registro.excel') }}" formtarget="_blank">Descargar en Excel</button>
+    </div>
+  </form>
+  <div data-lista data-actividad="{{ url_for('nominas.al_dia') }}">{% include '_actividad.html' %}</div>
+</div>
 {% endblock %}

@@ -1,0 +1,9 @@
+{% import '_piezas.html' as p %}
+{{ p.buscador(consulta.texto, 'Nombre, documento, acción, carpeta…') }}
+<div class="fila filtros registro">
+  {{ p.selector('que', 'Acción', acciones, consulta.que, 'Todas') }}
+  {{ p.selector('autor', 'Hecho por', autores, consulta.autor, 'Cualquiera') }}
+  <div><label for="desde">Desde</label><input type="date" name="desde" id="desde" value="{{ consulta.desde }}"></div>
+  <div><label for="hasta">Hasta</label><input type="date" name="hasta" id="hasta" value="{{ consulta.hasta }}"></div>
+  {{ p.selector('orden', 'Orden', ordenes, consulta.orden) }}
+</div>

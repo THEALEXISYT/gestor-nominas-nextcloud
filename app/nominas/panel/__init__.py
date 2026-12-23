@@ -9,7 +9,7 @@ from flask import Blueprint, Flask, render_template, url_for
 from ..config import MARCA, PANEL, url_publica
 from ..nube import ErrorNextcloud
 from ..personalizar.menu import MENU
-from . import accesos, appapi, colores, interno, listas, nominas, seguridad, trabajadores
+from . import accesos, appapi, colores, interno, listas, nominas, registro, seguridad, trabajadores
 
 _SUBIDA_MAXIMA = 200 * 1024 * 1024
 _ERRORES = {
@@ -37,7 +37,7 @@ def crear_app(gestion, secreto):
     )
     app.wsgi_app = appapi.Prefijo(app.wsgi_app)
     seguridad.proteger(app)
-    for modulo in (interno, colores, trabajadores, accesos, listas, nominas):
+    for modulo in (interno, colores, trabajadores, accesos, listas, nominas, registro):
         app.register_blueprint(modulo.bp)
     app.register_blueprint(Blueprint("marca", __name__, static_folder=MARCA, static_url_path="/marca"))
 

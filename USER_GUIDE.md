@@ -73,10 +73,18 @@ The **Registro** (log) button in the menu opens the **Historial** (History), als
   access sheets viewed or downloaded, corrections, deactivations and deletions.
 - Each line says what was done, whose it was, when and **who did it** (*Automático* if the automatic delivery did it).
   **Abrir carpeta** (Open folder) takes you to their files.
-- The search box filters by name, document, action or who did it.
-- **Descargar el registro completo (Excel)** (Download the full record) gives you all of it.
+- **Search** by name, document, action or folder (**Buscar** button). Capitals, accents and dots do not matter.
+- **Filter** by action, by who did it and between two dates, and **sort** by newest, oldest or name. **Registro** also has the shortcuts *Hoy*, *Últimos 7 días* and *Este mes* (Today, Last 7 days, This month).
+- **Descargar en Excel** (Download as Excel) gives you exactly what is filtered; **Quitar filtros** clears the filters.
 - If you delete someone, their lines go and only a note remains that a worker was deleted, without saying who.
 - What a worker does on their own in the cloud (signing in, changing their password) is not seen by the app.
+
+## Finding a worker
+In **Trabajadores** type a name or a document, or choose:
+
+- **Estado** (active or deactivated), **Tipo** (document type) and **Hoja de acceso** (access sheet; *Pendiente* means it has not been used yet).
+- **Orden** by name, sign-up date or document. Whoever was created before the history existed shows a dash and counts as the oldest.
+- **Descargar en Excel** downloads the list as you see it filtered.
 
 ## Contracts, certificates and any other document
 In the same *Subir nominas aqui* folder (or in the panel, under **Repartir nóminas**) you can drop

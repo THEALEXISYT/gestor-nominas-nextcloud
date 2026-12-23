@@ -25,20 +25,36 @@
 
 <div class="tarjeta">
   <div class="titular centrado">
-    <h2>Trabajadores <span class="etq">{{ trabajadores|length }}</span></h2>
-    <input id="buscar" class="derecha" placeholder="Buscar por nombre o documento…" aria-label="Buscar">
+    <h2>Trabajadores <span class="etq">{{ total }}</span></h2>
     {% if con_hoja %}
-    <a class="boton sec peq" target="_blank" href="{{ url_for('accesos.todas') }}">🖨 Imprimir todas las hojas ({{ con_hoja|length }})</a>
+    <a class="boton sec peq derecha" target="_blank" href="{{ url_for('accesos.todas') }}">🖨 Imprimir todas las hojas ({{ con_hoja|length }})</a>
     {% endif %}
   </div>
+  <form method="post" action="{{ url_for('trabajadores.buscar') }}" data-sin-bloqueo data-filtro>
+    {{ p.csrf() }}
+    {{ p.buscador(consulta.texto, 'Nombre o documento…') }}
+    <div class="fila filtros">
+      {{ p.selector('estado', 'Estado', estados, consulta.estado, 'Todos') }}
+      {{ p.selector('tipo', 'Tipo', tipos, consulta.tipo, 'Todos') }}
+      {{ p.selector('hoja', 'Hoja de acceso', hojas, consulta.hoja, 'Todas') }}
+      {{ p.selector('orden', 'Orden', ordenes, consulta.orden) }}
+    </div>
+    <div class="acciones">
+      <a class="boton sec peq" href="{{ url_for('trabajadores.lista') }}">Quitar filtros</a>
+      <button class="peq derecha" formaction="{{ url_for('trabajadores.excel') }}" formtarget="_blank">Descargar en Excel</button>
+    </div>
+  </form>
+  <div data-lista>
+  {% if total and trabajadores|length != total %}<p><strong>{{ trabajadores|length }}</strong> de {{ total }}</p>{% endif %}
   <table>
-    <thead><tr><th>Nombre</th><th>Documento</th><th>Tipo</th><th></th></tr></thead>
+    <thead><tr><th>Nombre</th><th>Documento</th><th>Tipo</th><th>Alta</th><th></th></tr></thead>
     <tbody>
     {% for t in trabajadores %}
-      <tr data-buscar="{{ (t.nombre ~ t.documento)|lower }}"{% if not t.activo %} class="de-baja"{% endif %}>
+      <tr{% if not t.activo %} class="de-baja"{% endif %}>
         <td>{{ t.nombre }}{% if not t.activo %} <span class="etq mal">de baja</span>{% endif %}</td>
         <td class="doc">{{ t.documento }}</td>
         <td><span class="etq">{{ t.tipo }}</span></td>
+        <td>{{ t.alta[8:10] ~ '/' ~ t.alta[5:7] ~ '/' ~ t.alta[:4] if t.alta else '—' }}</td>
         <td class="botones">
           {% if t.activo and t.documento in con_hoja %}
           <a class="boton peq" href="{{ url_for('accesos.guardado', doc=t.documento) }}" title="Hoja para imprimir y mensaje de WhatsApp">🖨 Hoja · WhatsApp</a>
@@ -50,9 +66,10 @@
         </td>
       </tr>
     {% else %}
-      <tr><td colspan="4" class="nota">Todavía no hay trabajadores.</td></tr>
+      <tr><td colspan="5" class="nota">{{ 'Nadie cumple la búsqueda.' if total else 'Todavía no hay trabajadores.' }}</td></tr>
     {% endfor %}
     </tbody>
   </table>
+  </div>
 </div>
 {% endblock %}

@@ -8,16 +8,19 @@ from ..claves import generar_password
 from ..identidad import duda_de_pasaporte, letra_esperada, normalizar_documento, tipo_documento
 from ..lectura.nombres import limpiar, problema_de
 from ..nube import ErrorNextcloud
-from ..reparto import Ocupado, accesos, altas, cambios
+from ..reparto import Ocupado, accesos, actividad, altas, cambios
 from ..reparto.protegidas import es_protegida
 from .accesos import mostrar_acceso
 from .comunes import enlace_nominas, gestion, trabajador_o_404, usuario
+from .consulta import ESTADOS, HOJAS, ORDENES_TRABAJADORES, TIPOS, ConsultaTrabajadores
+from .excel import descarga
 
 bp = Blueprint("trabajadores", __name__)
 bp.app_template_global()(enlace_nominas)
 
 log = logging.getLogger(__name__)
 
+_COLUMNAS = ("Nombre", "Documento", "Tipo", "Estado", "Alta")
 _OCUPADO = ("aviso", "Ahora mismo se están repartiendo archivos. Prueba de nuevo en unos minutos.")
 
 
@@ -25,14 +28,52 @@ _OCUPADO = ("aviso", "Ahora mismo se están repartiendo archivos. Prueba de nuev
 def lista(msg=None, formulario=None):
     g = gestion()
     trabajadores = g.nc.trabajadores()
+    con_hoja = accesos.visibles(g, trabajadores)
+    consulta = ConsultaTrabajadores.de(request.form)
     return render_template(
         "trabajadores.html",
-        trabajadores=sorted(trabajadores.values(), key=lambda t: t["nombre"].lower()),
-        con_hoja=accesos.visibles(g, trabajadores),
+        trabajadores=consulta.aplicar(trabajadores.values(), con_hoja, _altas()),
+        total=len(trabajadores),
+        consulta=consulta,
+        estados=ESTADOS,
+        tipos=TIPOS,
+        hojas=HOJAS,
+        ordenes=ORDENES_TRABAJADORES,
+        con_hoja=con_hoja,
         alta_automatica=g.alta_automatica,
         msg=msg,
         formulario=formulario or {},
     )
+
+
+@bp.post("/trabajadores")
+def buscar():
+    """La lista filtrada. Por POST: lo que se busca no queda en la dirección."""
+    return lista()
+
+
+@bp.route("/trabajadores.csv", methods=["GET", "POST"])
+def excel():
+    g = gestion()
+    trabajadores = g.nc.trabajadores()
+    consulta = ConsultaTrabajadores.de(request.form)
+    elegidos = consulta.aplicar(trabajadores.values(), accesos.visibles(g, trabajadores), _altas())
+    filas = (
+        (
+            t["nombre"],
+            t["documento"],
+            TIPOS[t["tipo"]],
+            "Activo" if t["activo"] else "De baja",
+            t["alta"].replace("T", " "),
+        )
+        for t in elegidos
+    )
+    return descarga("trabajadores.csv", _COLUMNAS, filas)
+
+
+def _altas():
+    """Cuándo se dio de alta cada documento, según el registro."""
+    return {a["documento"]: a["fecha"] for a in actividad.ultimas() if a["que"] == actividad.ALTA}
 
 
 def _problema(doc):

@@ -39,7 +39,7 @@ docker compose up -d --build
 | <img src="assets/icono-documento.svg" width="40" alt=""><br>**Delivery by identity document** | Each page is assigned by DNI, NIE or passport number (Spanish IDs), never by name. |
 | <img src="assets/icono-escaner.svg" width="40" alt=""><br>**Scans too** | Reads scanned or photographed documents with OCR. |
 | <img src="assets/icono-altas.svg" width="40" alt=""><br>**Accounts and access sheets** | One by one, from a list or from the first payslip, with a sheet to hand over. |
-| <img src="assets/icono-panel.svg" width="40" alt=""><br>**Panel inside the cloud** | Within Nextcloud, for managers only: progress, history and dark mode. |
+| <img src="assets/icono-panel.svg" width="40" alt=""><br>**Panel inside the cloud** | Within Nextcloud, for managers only: progress, history, search and filters, and dark mode. |
 | <img src="assets/icono-candado.svg" width="40" alt=""><br>**Read only** | Each person sees their folder and nothing else. No uploading, changing or deleting. |
 | <img src="assets/icono-informe.svg" width="40" alt=""><br>**Reports** | Every run writes down what it did and what still needs checking. |
 

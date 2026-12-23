@@ -59,6 +59,11 @@ En el laboratorio (base de datos SQLite) algunos accesos simultáneos se quedaro
 | Dos meses de una plantilla inventada y sus contratos, mirando el contador | Avanza en vivo; todos los usuarios y nóminas en el historial |
 | En el navegador, lista de 300 personas | El contador avanza solo, el buscador filtra, sin errores en la consola |
 | Trabajador que pide el historial | Rechazado |
+| Buscar «nunez» o un documento escrito con puntos | Encuentra a Núñez y al documento |
+| Filtrar por acción, autor y fechas y descargar la hoja de cálculo | Salen solo las filas filtradas |
+| Trabajadores: buscar, filtrar por estado, tipo y hoja, y ordenar por nombre, alta y documento | Sale solo lo que cumple, igual en la hoja de cálculo |
+| Filtrar el historial mientras se refresca solo | Se mantiene lo elegido |
+| Trabajador que pide la lista de trabajadores o su hoja de cálculo | Rechazado |
 | Clave nueva, cambio de nombre, baja, reactivación, hoja vista y borrado desde el panel | Anotados con quién lo hizo; el borrado sin datos de la persona |
 
 ## Pendiente de vigilar
