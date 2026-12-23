@@ -140,15 +140,53 @@ async function enviarArchivos(formulario, liberar) {
   const datos = new FormData(formulario);
   datos.delete("archivos");
   archivos.forEach((archivo, i) => datos.append(`archivo_${i}`, archivo, archivo.name));
+  const carga = barraDeCarga(formulario);
   try {
-    const respuesta = await fetch(formulario.action, { method: "POST", body: datos, credentials: "same-origin" });
-    if (respuesta.redirected) {
-      location.assign(respuesta.url);
+    const envio = await subir(formulario.action, datos, carga.poner);
+    if (envio.responseURL !== formulario.action) { // lo ha recibido: a ver cómo va
+      location.assign(envio.responseURL);
       return;
     }
-    const pagina = new DOMParser().parseFromString(await respuesta.text(), "text/html"); // dice por qué no
+    carga.quitar();
+    const pagina = new DOMParser().parseFromString(envio.responseText, "text/html"); // dice por qué no
     avisar(pagina.querySelector("[data-motivo]")?.textContent.trim() ?? "No se pudo enviar. Vuelve a intentarlo.");
   } catch {
+    carga.quitar();
     avisar("No se pudo enviar. Comprueba la conexión y vuelve a intentarlo.");
   }
+}
+
+// Cuánto lleva subido. Cuando llega entero, la barra se queda en movimiento hasta que responde
+function barraDeCarga(formulario) {
+  const caja = document.createElement("div");
+  const texto = document.createElement("strong");
+  const barra = document.createElement("progress");
+  const quitar = () => caja.remove();
+  const poner = (parte) => {
+    if (parte < 1) {
+      barra.value = parte;
+      texto.textContent = `Subiendo los archivos: ${Math.floor(parte * 100)} %`;
+    } else {
+      barra.removeAttribute("value");
+      texto.textContent = "Archivos subidos. Empezando…";
+    }
+  };
+  caja.className = "msg aviso";
+  caja.append(texto, barra);
+  formulario.append(caja);
+  poner(0);
+  addEventListener("pageshow", quitar, { once: true }); // si se vuelve atrás
+  return { poner, quitar };
+}
+
+// Con XMLHttpRequest porque fetch no dice cuánto lleva subido
+function subir(url, datos, alAvanzar) {
+  return new Promise((bien, mal) => {
+    const envio = new XMLHttpRequest();
+    envio.upload.onprogress = (e) => e.lengthComputable && alAvanzar(e.loaded / e.total);
+    envio.onload = () => bien(envio);
+    envio.onerror = envio.onabort = () => mal(new Error("sin conexión"));
+    envio.open("POST", url);
+    envio.send(datos);
+  });
 }

@@ -3,8 +3,18 @@
 {% block contenido %}
 <div class="tarjeta estrecha" data-espera>
   <h1>{{ titulo }}…</h1>
-  {% if avance %}<p><strong>{{ avance[0] }}: {{ avance[1] }} de {{ avance[2] }}</strong></p>{% endif %}
+  {% if avance and avance[2] > 1 %}
+  <p><strong>{{ avance[0] }}: {{ avance[1] }} de {{ avance[2] }}</strong></p>
+  <progress max="{{ avance[2] }}" value="{{ avance[1] }}"></progress>
+  {% else %}
+  {% if avance %}<p><strong>{{ avance[0] }}…</strong></p>{% endif %}
+  <progress></progress>
+  {% endif %}
   <p>Puede tardar unos minutos. Esta página se actualiza sola.</p>
   <p class="nota">Puedes cerrarla: el trabajo sigue en marcha.</p>
+  {% if historial %}
+  <h2>Lo que se va guardando</h2>
+  {% include '_registro.html' %}
+  {% endif %}
 </div>
 {% endblock %}

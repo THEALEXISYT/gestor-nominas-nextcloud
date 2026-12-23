@@ -23,7 +23,7 @@ Este repositorio contiene código y configuración. **No se deben guardar aquí 
   - lo que no está claro → *Revisar a mano*, con un `Motivo.txt` y la lista `PENDIENTES - sin usuario.txt`.
 - **Escaneados.** Se leen con OCR (ocrmypdf + tesseract en español). Lo leído con OCR nunca da de alta a nadie.
 - **Informes.** Cada reparto deja un informe en texto y en PDF en *Gestion de nominas › Informes de reparto*.
-- **Historial.** El panel enseña lo que se está haciendo y lo ya hecho, con la carpeta de cada cosa. Se guarda en `historial.jsonl` (volumen `datos`, máximo 2 MB, sin contraseñas); borrar a un trabajador borra también sus líneas.
+- **Historial.** Al subir se ve una barra de carga y, mientras se reparte, el avance y lo que se va guardando. El panel enseña lo que se está haciendo y lo ya hecho, con la carpeta de cada cosa. Se guarda en `historial.jsonl` (volumen `datos`, máximo 2 MB, sin contraseñas); borrar a un trabajador borra también sus líneas.
 - **Bajas.** Dar de baja bloquea la cuenta y cierra sus sesiones (con `occ`, ver Seguridad).
 
 Guía para quien lo usa: [`USER_GUIDE.es.md`](USER_GUIDE.es.md). Cómo está hecho el código: [`app/README.es.md`](app/README.es.md).

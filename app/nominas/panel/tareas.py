@@ -5,6 +5,7 @@ navegador va preguntando. Si el panel se reinicia, lo ya subido lo reparte el pr
 
 import logging
 from concurrent.futures import ThreadPoolExecutor
+from datetime import datetime
 
 from ..avance import anotando
 from ..nube import ErrorNextcloud
@@ -19,6 +20,7 @@ log = logging.getLogger(__name__)
 class Tarea:
     def __init__(self, titulo):
         self.titulo = titulo
+        self.desde = datetime.now().isoformat(timespec="seconds")  # para enseñar lo que se va guardando
         self.terminada = False
         self.resultado = None  # adónde ir al terminar
         self.error = None

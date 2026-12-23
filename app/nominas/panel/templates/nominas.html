@@ -7,7 +7,7 @@
   <h1>Resultado</h1>
   {% if informe %}
   <div class="msg {{ 'aviso' if informe.apartados or informe.fallidos else 'ok' }}">{% for n, que in informe.resumen %}{{ n }} {{ que }}{{ ' · ' if not loop.last }}{% endfor %}</div>
-  <pre>{{ informe.texto() }}</pre>
+  <details><summary>Ver el informe completo</summary><pre>{{ informe.texto() }}</pre></details>
   <p class="nota">Este informe también queda guardado en la nube, en <i>{{ carpeta }} › Informes de reparto</i>. Lo no repartido está en
   <i>{{ carpeta }} › Revisar a mano</i>.</p>
   {% else %}

@@ -17,3 +17,5 @@ All the documentation is now in English and Spanish.
 Texts and looks (colors, logo, font, access sheet, message, report and menu) are now changed in `app/nominas/personalizar/`, explained in `CUSTOMIZE.md`. What you see does not change.
 
 Fixed: behind a proxy that lowercases header names (such as HAProxy), uploading from the panel said the page had expired.
+
+There is now a loading bar while files upload, and the waiting screen shows progress and what is being saved (accounts and files). The full report comes folded.

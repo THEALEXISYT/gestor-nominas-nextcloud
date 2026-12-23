@@ -23,7 +23,7 @@ This repository contains code and configuration. **Passwords, tokens, payslips a
   - whatever is not clear → *Revisar a mano* (Check by hand), with a `Motivo.txt` (reason) and the list `PENDIENTES - sin usuario.txt` (pending, no account).
 - **Scans.** They are read with OCR (ocrmypdf + tesseract in Spanish). What is read with OCR never creates an account.
 - **Reports.** Each run leaves a report as text and PDF in *Gestion de nominas › Informes de reparto* (Delivery reports).
-- **History.** The panel shows what is being done and what has been done, with the folder of each item. It is stored in `historial.jsonl` (volume `datos`, 2 MB at most, without passwords); deleting a worker also deletes their lines.
+- **History.** Uploads show a loading bar, and the waiting screen shows progress and what is being saved. The panel shows what is being done and what has been done, with the folder of each item. It is stored in `historial.jsonl` (volume `datos`, 2 MB at most, without passwords); deleting a worker also deletes their lines.
 - **Leavers.** Deactivating a worker blocks the account and closes its sessions (with `occ`, see Security).
 
 Guide for those who use it: [`USER_GUIDE.md`](USER_GUIDE.md). How the code is built: [`app/README.md`](app/README.md).

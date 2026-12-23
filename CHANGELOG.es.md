@@ -17,3 +17,5 @@ Toda la documentación está ya en inglés y en español.
 Los textos y el aspecto (colores, logo, letra, hoja de acceso, mensaje, informe y menú) se cambian ahora en `app/nominas/personalizar/`, explicado en `PERSONALIZAR.es.md`. Lo que se ve no cambia.
 
 Arreglado: detrás de un proxy que pasa las cabeceras a minúsculas (como HAProxy), al subir desde el panel salía que la página había caducado.
+
+Ahora hay una barra de carga al subir archivos, y la pantalla de espera enseña el avance y lo que se va guardando (cuentas y archivos). El informe completo sale plegado.

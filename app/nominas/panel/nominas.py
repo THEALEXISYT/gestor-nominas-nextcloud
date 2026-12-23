@@ -48,14 +48,17 @@ def al_dia():
 def _actividad():
     todas, hoy = actividad.ultimas(), date.today().isoformat()
     de_hoy = Counter(a["que"] for a in todas if a["fecha"].startswith(hoy))
-    filas = [{**a, "titulo": _QUE[a["que"]], "enlace": enlace_carpeta(a["carpeta"])} for a in todas[:_EN_PANTALLA]]
     return {
         "marchas": en_marcha(),
         "usuarios_hoy": de_hoy[actividad.ALTA],
         "nominas_hoy": de_hoy[actividad.NOMINA],
         "documentos_hoy": de_hoy[actividad.DOCUMENTO],
-        "historial": filas,
+        "historial": _filas(todas[:_EN_PANTALLA]),
     }
+
+
+def _filas(anotaciones):
+    return [{**a, "titulo": _QUE[a["que"]], "enlace": enlace_carpeta(a["carpeta"])} for a in anotaciones]
 
 
 @bp.post("/nominas")
@@ -127,7 +130,8 @@ def trabajo(token):
     """La espera de un trabajo en segundo plano; al acabar, a su resultado."""
     tarea = tareas.buscar(token, usuario()) or abort(404)
     if not tarea.terminada:
-        return render_template("espera.html", titulo=tarea.titulo, avance=tarea.avance)
+        registro = [a for a in actividad.ultimas(50) if a["fecha"] >= tarea.desde]
+        return render_template("espera.html", titulo=tarea.titulo, avance=tarea.avance, historial=_filas(registro))
     if tarea.error:
         texto = f"No se ha podido terminar: {tarea.error}. Lo que ya estaba subido se reintenta solo."
         return render_template("error.html", texto=texto)
